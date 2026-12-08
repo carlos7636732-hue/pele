@@ -9,29 +9,33 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0b1120;--panel:#131f34;--line:#293953;--blue:#287bea;--text:#eef3ff;--muted:#91a3bf}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-button,input,select,textarea{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:245px;background:#101a2d;padding:28px 18px;border-right:1px solid var(--line);flex-shrink:0}
-.logo{font-size:25px;font-weight:bold;margin-bottom:40px}.logo span{color:#38a0ff}
+.logo{font-size:25px;font-weight:bold;margin-bottom:40px}
+.logo span{color:#38a0ff}
 .menu-title{font-size:10px;color:#7185a5;margin:20px 10px 12px;letter-spacing:2px}
 .menu button{display:block;width:100%;padding:14px;margin:5px 0;border:0;border-radius:10px;text-align:left;background:transparent;color:#aebbd1;font-size:14px}
 .menu button:hover,.menu button.active{background:#246bd0;color:white}
 .main{flex:1;padding:35px;min-width:0}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
-.header h1{font-size:27px}.header p{color:var(--muted);font-size:13px;margin-top:7px}
+.header h1{font-size:27px}
+.header p{color:var(--muted);font-size:13px;margin-top:7px}
 .btn{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
 .btn:hover{background:#4091ff}
 .secondary{background:#293751;color:white;border:0;border-radius:8px;padding:11px 16px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
 .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px}
-.card p{font-size:12px;color:var(--muted)}.card h2{font-size:30px;margin-top:13px}
-.panel{margin-bottom:20px}.panel h2{font-size:17px;margin-bottom:17px}
-table{width:100%;border-collapse:collapse}
+.card p{font-size:12px;color:var(--muted)}
+.card h2{font-size:30px;margin-top:13px}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;margin-bottom:17px}
+table{width:100%;border-collapse:collapse;min-width:700px}
 th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);font-size:13px}
 th{color:var(--muted);font-size:11px}
-input,select,textarea{background:#0c1729;color:white;border:1px solid #30425f;border-radius:8px;padding:12px;width:100%;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#438cff}
+input,select{background:#0c1729;color:white;border:1px solid #30425f;border-radius:8px;padding:12px;width:100%;outline:none}
+input:focus,select:focus{border-color:#438cff}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .form-grid label{font-size:12px;color:#aebbd1;display:block;margin-bottom:7px}
 .form-grid .full{grid-column:1/-1}
@@ -66,7 +70,6 @@ input:focus,select:focus,textarea:focus{border-color:#438cff}
 </head>
 <body>
 <div class="layout">
-
 <aside class="sidebar">
  <div class="logo">Agenda<span>Lab</span></div>
  <div class="menu-title">MENU PRINCIPAL</div>
@@ -99,7 +102,7 @@ input:focus,select:focus,textarea:focus{border-color:#438cff}
   <h2>Agendamentos recentes</h2>
   <div class="table-area">
    <table>
-    <thead><tr><th>Data</th><th>Horário</th><th>Professor</th><th>Turma</th><th>Atividade</th></tr></thead>
+    <thead><tr><th>Data</th><th>Início da aula</th><th>Término</th><th>Professor</th><th>Turma</th><th>Atividade</th></tr></thead>
     <tbody id="listaInicio"></tbody>
    </table>
   </div>
@@ -122,7 +125,10 @@ input:focus,select:focus,textarea:focus{border-color:#438cff}
   </div>
   <div class="table-area">
    <table>
-    <thead><tr><th>Data</th><th>Horário</th><th>Professor</th><th>Turma</th><th>Atividade</th><th>Status</th><th>Ação</th></tr></thead>
+    <thead><tr>
+     <th>Data</th><th>Início da aula</th><th>Término</th>
+     <th>Professor</th><th>Turma</th><th>Atividade</th><th>Status</th><th>Ação</th>
+    </tr></thead>
     <tbody id="listaAgendamentos"></tbody>
    </table>
   </div>
@@ -155,7 +161,6 @@ input:focus,select:focus,textarea:focus{border-color:#438cff}
 </main>
 </div>
 
-<!-- FORMULÁRIO -->
 <div class="modal" id="modalAgendamento">
  <div class="modal-box">
   <h2>Novo agendamento</h2>
@@ -171,7 +176,7 @@ input:focus,select:focus,textarea:focus{border-color:#438cff}
      <select id="turma" required></select>
     </div>
     <div>
-     <label>Data</label>
+     <label>Data da aula</label>
      <input id="data" type="date" required>
     </div>
     <div>
@@ -179,11 +184,11 @@ input:focus,select:focus,textarea:focus{border-color:#438cff}
      <input id="atividade" placeholder="Ex.: Aula de informática" required>
     </div>
     <div>
-     <label>Horário inicial</label>
+     <label>Hora que a aula começou</label>
      <input id="inicio" type="time" required>
     </div>
     <div>
-     <label>Horário final</label>
+     <label>Hora que a aula terminou</label>
      <input id="fim" type="time" required>
     </div>
     <div class="full">
@@ -204,10 +209,7 @@ const $=id=>document.getElementById(id);
 
 let professores=JSON.parse(localStorage.getItem('agendalab_professores_v3')||'[]');
 
-const turmas=[
- '6º Ano','7º Ano','8º Ano','9º Ano',
- '1º Ano','2º Ano','3º Ano'
-];
+const turmas=['6º Ano','7º Ano','8º Ano','9º Ano','1º Ano','2º Ano','3º Ano'];
 
 let reservas=JSON.parse(localStorage.getItem('agendalab_reservas_v3')||'[]');
 
@@ -227,13 +229,7 @@ function mudarPagina(id){
  document.querySelectorAll('.menu button').forEach(b=>{
   b.classList.toggle('active',b.dataset.page===id);
  });
- const titulos={
-  inicio:'Visão geral',
-  calendario:'Calendário',
-  agendamentos:'Agendamentos',
-  professores:'Professores',
-  turmas:'Turmas'
- };
+ const titulos={inicio:'Visão geral',calendario:'Calendário',agendamentos:'Agendamentos',professores:'Professores',turmas:'Turmas'};
  $('titulo').textContent=titulos[id];
  atualizar();
 }
@@ -247,8 +243,7 @@ function atualizarSelects(){
   `<option value="${esc(p)}"></option>`
  ).join('');
 
- $('turma').innerHTML=
-  '<option value="">Selecione a turma</option>'+
+ $('turma').innerHTML='<option value="">Selecione a turma</option>'+
   turmas.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
 }
 
@@ -257,21 +252,16 @@ function abrirModal(){
  $('data').value=new Date().toLocaleDateString('en-CA');
  $('modalAgendamento').style.display='flex';
 }
-
-function fecharModal(){
- $('modalAgendamento').style.display='none';
-}
+function fecharModal(){$('modalAgendamento').style.display='none'}
 
 $('novoAgendamento').addEventListener('click',abrirModal);
 $('cancelarModal').addEventListener('click',fecharModal);
-
 $('modalAgendamento').addEventListener('click',e=>{
  if(e.target===$('modalAgendamento'))fecharModal();
 });
 
 $('formAgendamento').addEventListener('submit',e=>{
  e.preventDefault();
-
  const nome=$('professor').value.trim();
 
  const b={
@@ -285,34 +275,19 @@ $('formAgendamento').addEventListener('submit',e=>{
   observacoes:$('observacoes').value.trim()
  };
 
- if(!nome){
-  alert('Digite o nome do professor.');
-  return;
- }
-
- if(!b.turma){
-  alert('Selecione uma turma.');
-  return;
- }
-
- if(b.fim<=b.inicio){
-  alert('O horário final deve ser depois do inicial.');
-  return;
- }
+ if(!nome){alert('Digite o nome do professor.');return}
+ if(!b.turma){alert('Selecione uma turma.');return}
+ if(b.fim<=b.inicio){alert('O horário de término deve ser depois do início.');return}
 
  const conflito=reservas.find(r=>
   r.data===b.data && b.inicio<r.fim && b.fim>r.inicio
  );
-
  if(conflito){
   alert(`Horário ocupado! Já existe uma reserva das ${conflito.inicio} às ${conflito.fim}.`);
   return;
  }
 
- // Cadastra automaticamente o professor se for um nome novo.
- const existe=professores.some(p=>p.toLowerCase()===nome.toLowerCase());
-
- if(!existe){
+ if(!professores.some(p=>p.toLowerCase()===nome.toLowerCase())){
   professores.push(nome);
  }
 
@@ -321,23 +296,15 @@ $('formAgendamento').addEventListener('submit',e=>{
  $('formAgendamento').reset();
  fecharModal();
  atualizar();
-
  alert('Agendamento cadastrado com sucesso!');
 });
 
 $('adicionarProfessor').addEventListener('click',()=>{
  const nome=$('nomeProfessor').value.trim();
-
- if(!nome){
-  alert('Digite o nome do professor.');
-  return;
- }
-
+ if(!nome){alert('Digite o nome do professor.');return}
  if(professores.some(p=>p.toLowerCase()===nome.toLowerCase())){
-  alert('Este professor já está cadastrado.');
-  return;
+  alert('Este professor já está cadastrado.');return;
  }
-
  professores.push(nome);
  $('nomeProfessor').value='';
  salvar();
@@ -350,13 +317,13 @@ function excluirProfessor(nome){
   alert('Este professor possui agendamentos. Cancele as reservas antes de excluí-lo.');
   return;
  }
-
  if(confirm(`Deseja excluir ${nome}?`)){
   professores=professores.filter(p=>p!==nome);
   salvar();
   atualizar();
  }
 }
+function excluirProfessorPorIndice(i){excluirProfessor(professores[i])}
 
 function excluirReserva(id){
  if(confirm('Deseja cancelar este agendamento?')){
@@ -366,12 +333,13 @@ function excluirReserva(id){
  }
 }
 
+function dataBR(data){return data.split('-').reverse().join('/')}
+
 function atualizar(){
  salvar();
  atualizarSelects();
 
  const hoje=new Date().toLocaleDateString('en-CA');
-
  $('total').textContent=reservas.length;
  $('hoje').textContent=reservas.filter(r=>r.data===hoje).length;
  $('totalProf').textContent=professores.length;
@@ -380,27 +348,31 @@ function atualizar(){
   (a.data+a.inicio).localeCompare(b.data+b.inicio)
  );
 
- $('listaInicio').innerHTML=ordenadas.slice(-8).reverse().map(r=>`
+ const recentes=ordenadas.slice(-8).reverse();
+
+ $('listaInicio').innerHTML=recentes.map(r=>`
   <tr>
-   <td>${esc(r.data.split('-').reverse().join('/'))}</td>
-   <td>${esc(r.inicio)} - ${esc(r.fim)}</td>
+   <td>${esc(dataBR(r.data))}</td>
+   <td>${esc(r.inicio)}</td>
+   <td>${esc(r.fim)}</td>
    <td>${esc(r.professor)}</td>
    <td>${esc(r.turma)}</td>
    <td>${esc(r.atividade)}</td>
   </tr>
- `).join('')||'<tr><td colspan="5" class="empty">Nenhum agendamento cadastrado.</td></tr>';
+ `).join('')||'<tr><td colspan="6" class="empty">Nenhum agendamento cadastrado.</td></tr>';
 
  $('listaAgendamentos').innerHTML=ordenadas.map(r=>`
   <tr>
-   <td>${esc(r.data.split('-').reverse().join('/'))}</td>
-   <td>${esc(r.inicio)} - ${esc(r.fim)}</td>
+   <td>${esc(dataBR(r.data))}</td>
+   <td>${esc(r.inicio)}</td>
+   <td>${esc(r.fim)}</td>
    <td>${esc(r.professor)}</td>
    <td>${esc(r.turma)}</td>
    <td>${esc(r.atividade)}</td>
    <td><span class="status">Confirmado</span></td>
    <td><button class="delete" onclick="excluirReserva(${r.id})">Cancelar</button></td>
   </tr>
- `).join('')||'<tr><td colspan="7" class="empty">Nenhum agendamento encontrado.</td></tr>';
+ `).join('')||'<tr><td colspan="8" class="empty">Nenhum agendamento encontrado.</td></tr>';
 
  $('listaProfessores').innerHTML=professores.map((p,i)=>`
   <tr>
@@ -418,10 +390,6 @@ function atualizar(){
  atualizarCalendario();
 }
 
-function excluirProfessorPorIndice(i){
- excluirProfessor(professores[i]);
-}
-
 $('buscarAgendamento').addEventListener('input',()=>{
  const termo=$('buscarAgendamento').value.toLowerCase();
  document.querySelectorAll('#listaAgendamentos tr').forEach(linha=>{
@@ -434,35 +402,26 @@ function atualizarCalendario(){
  const hoje=new Date();
  const segunda=new Date(hoje);
  segunda.setDate(hoje.getDate()-((hoje.getDay()+6)%7));
-
  const grid=$('calendarioGrid');
  grid.innerHTML='';
 
  for(let i=0;i<5;i++){
   const dia=new Date(segunda);
   dia.setDate(segunda.getDate()+i);
-  const chave=[
-   dia.getFullYear(),
-   String(dia.getMonth()+1).padStart(2,'0'),
-   String(dia.getDate()).padStart(2,'0')
-  ].join('-');
-
+  const chave=[dia.getFullYear(),String(dia.getMonth()+1).padStart(2,'0'),String(dia.getDate()).padStart(2,'0')].join('-');
   const eventos=reservas.filter(r=>r.data===chave);
   const coluna=document.createElement('div');
   coluna.className='day';
-
   coluna.innerHTML=`
    <strong>${dias[dia.getDay()]} ${dia.getDate()}/${dia.getMonth()+1}</strong>
    ${eventos.length?eventos.map(r=>`
     <div class="event">
      <b>${esc(r.inicio)} - ${esc(r.fim)}</b><br>
-     ${esc(r.professor)}<br>
-     ${esc(r.turma)}<br>
+     ${esc(r.professor)}<br>${esc(r.turma)}<br>
      <small>${esc(r.atividade)}</small>
     </div>
    `).join(''):'<span style="color:#7185a5;font-size:11px">Sem reservas</span>'}
   `;
-
   grid.appendChild(coluna);
  }
 }
