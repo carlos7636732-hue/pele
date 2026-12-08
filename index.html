@@ -1,434 +1,205 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgendaLab | Sala de Informática</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgendaLab - Sala de Informática</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1120;color:#eef3ff}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#101a2d;padding:28px 18px;border-right:1px solid #263550}
+.logo{font-size:25px;font-weight:bold;margin-bottom:40px;color:#fff}
+.logo span{color:#38a0ff}
+.menu-title{font-size:10px;color:#7185a5;margin:20px 10px 12px;letter-spacing:2px}
+.menu button{display:block;width:100%;padding:14px;margin:5px 0;border:0;border-radius:10px;text-align:left;background:transparent;color:#aebbd1;cursor:pointer;font-size:14px}
+.menu button:hover,.menu button.active{background:#246bd0;color:white}
+.main{flex:1;padding:35px;min-width:0}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.header h1{font-size:27px}
+.header p{color:#8799b5;font-size:13px;margin-top:7px}
+.btn{background:#287bea;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#4091ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.card,.panel{background:#131f34;border:1px solid #263550;border-radius:15px;padding:21px}
+.card p{font-size:12px;color:#91a3bf}
+.card h2{font-size:30px;margin-top:13px}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;margin-bottom:17px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #293751;font-size:13px}
+th{color:#8ea2c1;font-size:11px}
+input,select{background:#0c1729;color:white;border:1px solid #30425f;border-radius:8px;padding:12px;width:100%;outline:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-grid label{font-size:12px;color:#aebbd1;display:block;margin-bottom:7px}
+.form-grid .full{grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#142139;border:1px solid #344764;border-radius:16px;padding:25px;width:100%;max-width:550px}
+.modal-box h2{margin-bottom:22px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.cancel{background:#293751;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}
+.status{color:#52e0b1;background:#17473d;padding:6px 9px;border-radius:20px;font-size:11px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:15px}.logo{margin-bottom:15px}.menu{display:flex;overflow:auto}.menu button{min-width:max-content;width:auto}.main{padding:18px}.header{align-items:flex-start}.header h1{font-size:21px}.stats{grid-template-columns:1fr 1fr}.card{padding:14px}.card h2{font-size:24px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.table-area{overflow:auto}}
+</style>
 </head>
 <body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">Agenda<span>Lab</span></div>
+ <div class="menu-title">MENU PRINCIPAL</div>
+ <nav class="menu">
+  <button class="active" onclick="pagina('inicio',this)">▦ Visão geral</button>
+  <button onclick="pagina('agendamentos',this)">▤ Agendamentos</button>
+  <button onclick="pagina('professores',this)">♙ Professores</button>
+  <button onclick="pagina('turmas',this)">▧ Turmas</button>
+ </nav>
+</aside>
 
-    <!-- LOGIN -->
-    <section id="loginScreen" class="login-screen">
-        <div class="login-visual">
-            <div class="brand">
-                <div class="brand-icon">A</div>
-                <span>Agenda<span class="brand-light">Lab</span></span>
-            </div>
+<main class="main">
+ <header class="header">
+  <div>
+   <h1 id="titulo">Visão geral</h1>
+   <p>Gerencie a utilização da sala de informática da escola.</p>
+  </div>
+  <button class="btn" onclick="abrirModal()">＋ Novo agendamento</button>
+ </header>
 
-            <div class="login-message">
-                <span class="eyebrow">GESTÃO ESCOLAR INTELIGENTE</span>
-                <h1>Organize. Agende.<br><span>Conecte.</span></h1>
-                <p>Uma maneira mais simples e eficiente de organizar o uso da sala de informática.</p>
-            </div>
+ <section id="inicio">
+  <div class="stats">
+   <div class="card"><p>Agendamentos</p><h2 id="total">0</h2></div>
+   <div class="card"><p>Para hoje</p><h2 id="hoje">0</h2></div>
+   <div class="card"><p>Professores</p><h2 id="totalProf">0</h2></div>
+   <div class="card"><p>Turmas</p><h2 id="totalTurmas">0</h2></div>
+  </div>
+  <div class="panel">
+   <h2>Últimos agendamentos</h2>
+   <div class="table-area"><table>
+    <thead><tr><th>Data</th><th>Horário</th><th>Professor</th><th>Turma</th><th>Atividade</th></tr></thead>
+    <tbody id="listaInicio"></tbody>
+   </table></div>
+  </div>
+ </section>
 
-            <div class="login-footer">Sistema de gerenciamento escolar</div>
-        </div>
+ <section id="agendamentos" hidden>
+  <div class="panel">
+   <h2>Todos os agendamentos</h2>
+   <div class="table-area"><table>
+    <thead><tr><th>Data</th><th>Horário</th><th>Professor</th><th>Turma</th><th>Atividade</th><th>Ação</th></tr></thead>
+    <tbody id="listaAgendamentos"></tbody>
+   </table></div>
+  </div>
+ </section>
 
-        <div class="login-form-area">
-            <form id="loginForm" class="login-card">
-                <span class="eyebrow">BEM-VINDO AO SISTEMA</span>
-                <h2>Acesse sua conta</h2>
-                <p>Entre com seus dados para continuar.</p>
+ <section id="professores" hidden>
+  <div class="panel">
+   <h2>Professores cadastrados</h2>
+   <div style="display:flex;gap:10px;margin-bottom:18px">
+    <input id="novoProfessor" placeholder="Nome do professor">
+    <button class="btn" onclick="adicionarProfessor()">Adicionar</button>
+   </div>
+   <div id="listaProfessores"></div>
+  </div>
+ </section>
 
-                <label for="loginEmail">E-mail</label>
-                <input id="loginEmail" type="email"
-                    placeholder="seuemail@escola.com" required>
+ <section id="turmas" hidden>
+  <div class="panel">
+   <h2>Turmas cadastradas</h2>
+   <div style="display:flex;gap:10px;margin-bottom:18px">
+    <input id="novaTurma" placeholder="Ex.: 1º Ano A">
+    <button class="btn" onclick="adicionarTurma()">Adicionar</button>
+   </div>
+   <div id="listaTurmas"></div>
+  </div>
+ </section>
+</main>
+</div>
 
-                <label for="loginPassword">Senha</label>
-                <input id="loginPassword" type="password"
-                    placeholder="Digite sua senha" required>
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <h2>Novo agendamento</h2>
+  <form id="formAgendamento">
+   <div class="form-grid">
+    <div><label>Professor</label><select id="professor" required></select></div>
+    <div><label>Turma</label><select id="turma" required></select></div>
+    <div><label>Data</label><input id="data" type="date" required></div>
+    <div><label>Atividade</label><input id="atividade" placeholder="Ex.: Aula de informática" required></div>
+    <div><label>Horário inicial</label><input id="inicio" type="time" required></div>
+    <div><label>Horário final</label><input id="fim" type="time" required></div>
+    <div class="full"><label>Observações</label><input id="observacoes" placeholder="Informações adicionais"></div>
+   </div>
+   <div class="modal-actions">
+    <button type="button" class="cancel" onclick="fecharModal()">Cancelar</button>
+    <button class="btn" type="submit">Salvar agendamento</button>
+   </div>
+  </form>
+ </div>
+</div>
 
-                <button class="primary-button full-button" type="submit">
-                    Entrar no sistema
-                </button>
+<script>
+let professores=JSON.parse(localStorage.getItem('al_prof'))||['Mariana Costa','Rafael Souza','Juliana Alves'];
+let turmas=JSON.parse(localStorage.getItem('al_turmas'))||['1º Ano A','2º Ano B','3º Ano A'];
+let reservas=JSON.parse(localStorage.getItem('al_reservas'))||[];
 
-                <div id="loginError" class="error-message"></div>
-            </form>
-        </div>
-    </section>
-
-    <!-- SISTEMA -->
-    <div id="appScreen" class="app-screen hidden">
-
-        <aside class="sidebar">
-            <div class="sidebar-brand">
-                <div class="brand-icon">A</div>
-                <span>Agenda<span class="brand-light">Lab</span></span>
-            </div>
-
-            <div class="menu-label">MENU PRINCIPAL</div>
-
-            <button class="nav-item active" data-page="dashboard">
-                <span>▦</span> Visão geral
-            </button>
-
-            <button class="nav-item" data-page="reservations">
-                <span>▤</span> Agendamentos
-            </button>
-
-            <button class="nav-item" data-page="calendar">
-                <span>▦</span> Calendário
-            </button>
-
-            <button class="nav-item" data-page="new">
-                <span>＋</span> Novo agendamento
-            </button>
-
-            <div id="adminMenu">
-                <div class="menu-label">ADMINISTRAÇÃO</div>
-
-                <button class="nav-item" data-page="teachers">
-                    <span>♙</span> Professores
-                </button>
-
-                <button class="nav-item" data-page="classes">
-                    <span>▣</span> Turmas
-                </button>
-            </div>
-
-            <div class="sidebar-bottom">
-                <div class="user-mini">
-                    <div class="avatar" id="userAvatar">U</div>
-                    <div>
-                        <strong id="userName">Usuário</strong>
-                        <small id="userRole">Professor</small>
-                    </div>
-                </div>
-
-                <button id="logoutButton" class="logout-button">
-                    ↪ Sair da conta
-                </button>
-            </div>
-        </aside>
-
-        <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <span class="topbar-label">PAINEL DE CONTROLE</span>
-                    <h2 id="pageTitle">Visão geral</h2>
-                </div>
-
-                <div class="topbar-right">
-                    <div class="status-indicator">
-                        <span></span> Sistema online
-                    </div>
-                    <button class="top-new-button" id="topNewButton">
-                        + Novo agendamento
-                    </button>
-                </div>
-            </header>
-
-            <div class="content-area">
-
-                <!-- DASHBOARD -->
-                <section id="page-dashboard" class="page">
-                    <div class="welcome-area">
-                        <div>
-                            <span class="eyebrow">ÁREA DE TRABALHO</span>
-                            <h1>Olá, <span id="welcomeName">usuário</span>!</h1>
-                            <p>Acompanhe os agendamentos da sala de informática.</p>
-                        </div>
-                    </div>
-
-                    <div class="stats-grid">
-                        <article class="stat-card">
-                            <div class="stat-icon blue">▤</div>
-                            <span>Agendamentos ativos</span>
-                            <strong id="statTotal">0</strong>
-                            <small>Reservas confirmadas</small>
-                        </article>
-
-                        <article class="stat-card">
-                            <div class="stat-icon green">◷</div>
-                            <span>Agendamentos de hoje</span>
-                            <strong id="statToday">0</strong>
-                            <small>Reservas para hoje</small>
-                        </article>
-
-                        <article class="stat-card admin-stat">
-                            <div class="stat-icon purple">♙</div>
-                            <span>Professores</span>
-                            <strong id="statTeachers">0</strong>
-                            <small>Usuários cadastrados</small>
-                        </article>
-
-                        <article class="stat-card">
-                            <div class="stat-icon orange">▣</div>
-                            <span>Turmas cadastradas</span>
-                            <strong id="statClasses">0</strong>
-                            <small>Turmas disponíveis</small>
-                        </article>
-                    </div>
-
-                    <div class="section-heading">
-                        <div>
-                            <h3>Próximos agendamentos</h3>
-                            <p>Confira as próximas reservas da sala.</p>
-                        </div>
-                        <button class="text-button" data-go="reservations">
-                            Ver todos →
-                        </button>
-                    </div>
-
-                    <div class="table-card">
-                        <div class="table-wrapper">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Professor</th>
-                                        <th>Turma</th>
-                                        <th>Atividade</th>
-                                        <th>Data</th>
-                                        <th>Horário</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="dashboardTable"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- AGENDAMENTOS -->
-                <section id="page-reservations" class="page hidden">
-                    <div class="section-heading">
-                        <div>
-                            <h3>Todos os agendamentos</h3>
-                            <p>Consulte e gerencie as reservas da sala.</p>
-                        </div>
-                        <button class="primary-button" data-go="new">
-                            + Novo agendamento
-                        </button>
-                    </div>
-
-                    <div class="filter-bar">
-                        <input type="date" id="filterDate">
-                        <button class="secondary-button" id="filterButton">
-                            Filtrar
-                        </button>
-                        <button class="secondary-button" id="clearFilter">
-                            Limpar
-                        </button>
-                    </div>
-
-                    <div class="table-card">
-                        <div class="table-wrapper">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Professor</th>
-                                        <th>Turma</th>
-                                        <th>Atividade</th>
-                                        <th>Data</th>
-                                        <th>Horário</th>
-                                        <th>Status</th>
-                                        <th>Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="reservationsTable"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CALENDÁRIO -->
-                <section id="page-calendar" class="page hidden">
-                    <div class="section-heading">
-                        <div>
-                            <h3>Calendário de reservas</h3>
-                            <p>Visualize os dias com agendamentos.</p>
-                        </div>
-                        <button class="primary-button" data-go="new">
-                            + Reservar horário
-                        </button>
-                    </div>
-
-                    <div class="calendar-card">
-                        <div class="calendar-header">
-                            <button id="previousMonth">←</button>
-                            <h3 id="calendarTitle">Mês</h3>
-                            <button id="nextMonth">→</button>
-                        </div>
-
-                        <div class="calendar-grid" id="calendarGrid"></div>
-                    </div>
-                </section>
-
-                <!-- NOVO AGENDAMENTO -->
-                <section id="page-new" class="page hidden">
-                    <div class="section-heading">
-                        <div>
-                            <h3>Novo agendamento</h3>
-                            <p>Preencha os dados para reservar a sala.</p>
-                        </div>
-                    </div>
-
-                    <form id="reservationForm" class="form-card">
-                        <div class="form-section-title">
-                            <span>01</span>
-                            <div>
-                                <h3>Informações da reserva</h3>
-                                <p>Informe os dados da utilização da sala.</p>
-                            </div>
-                        </div>
-
-                        <div class="form-grid">
-                            <div class="field full-field">
-                                <label for="reservationSubject">Atividade / Disciplina *</label>
-                                <input id="reservationSubject" required
-                                    placeholder="Ex.: Aula de informática">
-                            </div>
-
-                            <div class="field">
-                                <label for="reservationClass">Turma *</label>
-                                <select id="reservationClass" required>
-                                    <option value="">Selecione uma turma</option>
-                                </select>
-                            </div>
-
-                            <div class="field">
-                                <label>Professor responsável</label>
-                                <input id="reservationTeacher" disabled>
-                            </div>
-
-                            <div class="field">
-                                <label for="reservationDate">Data *</label>
-                                <input id="reservationDate" type="date" required>
-                            </div>
-
-                            <div class="field">
-                                <label for="reservationStart">Horário inicial *</label>
-                                <input id="reservationStart" type="time" required>
-                            </div>
-
-                            <div class="field">
-                                <label for="reservationEnd">Horário final *</label>
-                                <input id="reservationEnd" type="time" required>
-                            </div>
-
-                            <div class="field full-field">
-                                <label for="reservationDescription">Observações</label>
-                                <textarea id="reservationDescription"
-                                    rows="4"
-                                    placeholder="Descreva o objetivo da utilização da sala..."></textarea>
-                            </div>
-                        </div>
-
-                        <div id="reservationMessage"></div>
-
-                        <div class="form-actions">
-                            <button type="button" class="secondary-button"
-                                data-go="dashboard">Cancelar</button>
-                            <button type="submit" class="primary-button">
-                                Confirmar agendamento
-                            </button>
-                        </div>
-                    </form>
-                </section>
-
-                <!-- PROFESSORES -->
-                <section id="page-teachers" class="page hidden">
-                    <div class="section-heading">
-                        <div>
-                            <h3>Professores</h3>
-                            <p>Cadastre os usuários que poderão utilizar o sistema.</p>
-                        </div>
-                    </div>
-
-                    <form id="teacherForm" class="form-card compact-form">
-                        <h3>Cadastrar professor</h3>
-
-                        <div class="form-grid">
-                            <div class="field">
-                                <label>Nome completo *</label>
-                                <input id="teacherName" required>
-                            </div>
-
-                            <div class="field">
-                                <label>E-mail *</label>
-                                <input id="teacherEmail" type="email" required>
-                            </div>
-
-                            <div class="field">
-                                <label>Senha inicial *</label>
-                                <input id="teacherPassword" type="password"
-                                    minlength="6" required>
-                            </div>
-
-                            <div class="field">
-                                <label>Tipo de acesso</label>
-                                <select id="teacherRole">
-                                    <option value="professor">Professor</option>
-                                    <option value="admin">Administrador</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button class="primary-button" type="submit">
-                            Cadastrar professor
-                        </button>
-                        <div id="teacherMessage"></div>
-                    </form>
-
-                    <div class="table-card">
-                        <div class="table-wrapper">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Nome</th>
-                                        <th>E-mail</th>
-                                        <th>Permissão</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="teachersTable"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- TURMAS -->
-                <section id="page-classes" class="page hidden">
-                    <div class="section-heading">
-                        <div>
-                            <h3>Turmas</h3>
-                            <p>Gerencie as turmas disponíveis para agendamento.</p>
-                        </div>
-                    </div>
-
-                    <form id="classForm" class="form-card compact-form">
-                        <h3>Cadastrar turma</h3>
-                        <div class="field">
-                            <label>Nome da turma *</label>
-                            <input id="className"
-                                placeholder="Ex.: 2º Ano A" required>
-                        </div>
-                        <button class="primary-button" type="submit">
-                            Adicionar turma
-                        </button>
-                        <div id="classMessage"></div>
-                    </form>
-
-                    <div class="table-card">
-                        <div class="table-wrapper">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Turma</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="classesTable"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-        </main>
-    </div>
-
-    <div id="toast" class="toast"></div>
-
-    <script src="app.js"></script>
+function salvar(){
+ localStorage.setItem('al_prof',JSON.stringify(professores));
+ localStorage.setItem('al_turmas',JSON.stringify(turmas));
+ localStorage.setItem('al_reservas',JSON.stringify(reservas));
+}
+function pagina(id,botao){
+ ['inicio','agendamentos','professores','turmas'].forEach(x=>document.getElementById(x).hidden=x!==id);
+ document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+ botao.classList.add('active');
+ document.getElementById('titulo').textContent=botao.textContent.trim();
+ atualizar();
+}
+function abrirModal(){
+ atualizarSelects();
+ document.getElementById('data').value=new Date().toISOString().slice(0,10);
+ document.getElementById('modal').style.display='flex';
+}
+function fecharModal(){document.getElementById('modal').style.display='none'}
+function atualizarSelects(){
+ professor.innerHTML=professores.map(p=>`<option>${esc(p)}</option>`).join('');
+ turma.innerHTML=turmas.map(t=>`<option>${esc(t)}</option>`).join('');
+}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('formAgendamento').onsubmit=function(e){
+ e.preventDefault();
+ let b={id:Date.now(),professor:professor.value,turma:turma.value,data:data.value,inicio:inicio.value,fim:fim.value,atividade:atividade.value,observacoes:observacoes.value};
+ if(b.fim<=b.inicio){alert('O horário final deve ser depois do inicial.');return}
+ let conflito=reservas.find(r=>r.data===b.data&&b.inicio<r.fim&&b.fim>r.inicio);
+ if(conflito){alert('Este horário já está reservado!');return}
+ reservas.push(b);salvar();fecharModal();this.reset();atualizar();alert('Agendamento cadastrado!');
+};
+function adicionarProfessor(){
+ let n=novoProfessor.value.trim();if(!n)return;
+ professores.push(n);novoProfessor.value='';salvar();atualizar();
+}
+function adicionarTurma(){
+ let n=novaTurma.value.trim();if(!n)return;
+ turmas.push(n);novaTurma.value='';salvar();atualizar();
+}
+function excluir(id){
+ if(confirm('Deseja excluir este agendamento?')){
+ reservas=reservas.filter(r=>r.id!==id);salvar();atualizar();
+ }
+}
+function atualizar(){
+ total.textContent=reservas.length;
+ hoje.textContent=reservas.filter(r=>r.data===new Date().toISOString().slice(0,10)).length;
+ totalProf.textContent=professores.length;
+ totalTurmas.textContent=turmas.length;
+ let ordenadas=[...reservas].sort((a,b)=>(a.data+a.inicio).localeCompare(b.data+b.inicio));
+ let linhas=ordenadas.map(r=>`<tr><td>${esc(r.data.split('-').reverse().join('/'))}</td><td>${esc(r.inicio)} - ${esc(r.fim)}</td><td>${esc(r.professor)}</td><td>${esc(r.turma)}</td><td>${esc(r.atividade)}</td></tr>`).join('');
+ listaInicio.innerHTML=linhas||'<tr><td colspan="5">Nenhum agendamento cadastrado.</td></tr>';
+ listaAgendamentos.innerHTML=ordenadas.map(r=>`<tr><td>${esc(r.data.split('-').reverse().join('/'))}</td><td>${esc(r.inicio)} - ${esc(r.fim)}</td><td>${esc(r.professor)}</td><td>${esc(r.turma)}</td><td>${esc(r.atividade)}</td><td><button class="cancel" onclick="excluir(${r.id})">Excluir</button></td></tr>`).join('')||'<tr><td colspan="6">Nenhum agendamento cadastrado.</td></tr>';
+ listaProfessores.innerHTML=professores.map(p=>`<p style="padding:12px;border-bottom:1px solid #293751">${esc(p)}</p>`).join('');
+ listaTurmas.innerHTML=turmas.map(t=>`<p style="padding:12px;border-bottom:1px solid #293751">${esc(t)}</p>`).join('');
+ atualizarSelects();
+}
+atualizar();
+</script>
 </body>
 </html>
