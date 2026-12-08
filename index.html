@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>OptimaPC | Desempenho em Máximo Nível</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#090909;color:#fff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:80px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #292929;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span,h1 span,h2 span{color:#ed202b}
+nav{display:flex;gap:23px}
+nav a{font-size:12px;color:#bbb;transition:.3s}
+nav a:hover{color:#ed202b}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:25px}
+.hero{min-height:620px;padding:100px 8%;display:flex;align-items:center;background:radial-gradient(circle at 85% 50%,#681219 0%,transparent 35%),linear-gradient(120deg,#090909,#171010)}
+.hero-content{max-width:700px}
+.tag{color:#ed202b;font-size:10px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(45px,7vw,78px);line-height:1;margin:25px 0}
+.hero p{color:#aaa;line-height:1.8;max-width:500px;margin-bottom:30px}
+.btn{display:inline-block;padding:16px 22px;background:#ed202b;border:1px solid #ed202b;color:white;font-weight:bold;font-size:11px;cursor:pointer;transition:.3s}
+.btn:hover{background:#ff303b;box-shadow:0 0 25px #ed202b88;transform:translateY(-3px)}
+.outline{background:transparent;margin-left:10px}
+.section{padding:100px 8%}
+h2{font-size:clamp(32px,5vw,49px);margin:20px 0 35px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
+.card{padding:30px;background:#141414;border:1px solid #292929;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#ed202b;box-shadow:0 10px 30px #ed202b18}
+.card h3{margin-bottom:14px;font-size:17px}
+.card p{color:#999;font-size:12px;line-height:1.8}
+.benchmark{background:#110c0d;border-block:1px solid #451b20;padding:90px 0}
+.benchmark .section{padding-top:0;padding-bottom:0}
+.benchmark-box{background:#090909;border:1px solid #442326;padding:35px;margin-top:35px}
+.score{text-align:center;display:flex;flex-direction:column;gap:10px;margin-bottom:35px}
+.score span{color:#999;font-size:10px;letter-spacing:2px}
+.score strong{font-size:75px;color:#ed202b}
+.score small{font-size:11px;color:#bbb}
+.result{margin:25px 0}
+.result label{font-size:11px;font-weight:bold}
+.result strong{float:right;color:#ed202b}
+.bar{height:7px;background:#292929;margin-top:12px}
+.bar div{height:100%;width:0;background:#ed202b;box-shadow:0 0 12px #ed202b;transition:width 1s}
+.benchmark-info{display:flex;gap:30px;flex-wrap:wrap;color:#aaa;font-size:11px;margin-top:20px}
+.notice{font-size:10px;line-height:1.8;color:#888;margin-top:20px}
+.contact{padding:100px 8%;text-align:center;background:#101010}
+.contact form{max-width:500px;margin:35px auto;display:flex;flex-direction:column;gap:15px}
+.contact input,.contact select,.contact textarea{padding:15px;background:#181818;border:1px solid #333;color:white;outline:none}
+.contact input:focus,.contact textarea:focus,.contact select:focus{border-color:#ed202b}
+.contact textarea{resize:vertical}
+footer{padding:35px 8%;text-align:center;background:#080808;border-top:1px solid #292929}
+footer p{font-size:11px;color:#777;margin-top:12px}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+header{padding:0 5%}
+.menu-btn{display:block}
+nav{display:none;position:absolute;top:80px;left:0;width:100%;background:#101010;padding:25px;flex-direction:column}
+nav.open{display:flex}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+.hero{padding:85px 6%}
+.section{padding:70px 6%}
+.cards{grid-template-columns:1fr}
+.outline{margin:12px 0 0}
+.benchmark-box{padding:20px 14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="#inicio" class="logo">OPTIMA<span>PC</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+<nav id="menu">
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#benchmark">Teste de Desempenho</a>
+<a href="#beneficios">Benefícios</a>
+<a href="#faq">Perguntas</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-content reveal">
+<div class="tag">TECNOLOGIA • PERFORMANCE • QUALIDADE</div>
+<h1>SEU PC MAIS <span>RÁPIDO,</span><br>ESTÁVEL E POTENTE!</h1>
+<p>Otimização, manutenção e melhoria de desempenho para computadores e notebooks. Seu computador merece entregar o máximo.</p>
+<a href="#contato" class="btn">SOLICITAR OTIMIZAÇÃO ↗</a>
+<a href="#benchmark" class="btn outline">TESTAR MEU PC</a>
+</div>
+</section>
+
+<section class="section" id="servicos">
+<div class="tag">NOSSAS SOLUÇÕES</div>
+<h2>SERVIÇOS <span>ESPECIALIZADOS</span></h2>
+<div class="cards">
+<div class="card reveal"><h3>Limpeza e otimização</h3><p>Remoção de arquivos desnecessários e ajustes do Windows.</p></div>
+<div class="card reveal"><h3>Remoção de vírus</h3><p>Verificação e remoção de ameaças e malwares.</p></div>
+<div class="card reveal"><h3>Atualização de drivers</h3><p>Atualização e configuração de componentes.</p></div>
+<div class="card reveal"><h3>Otimização gamer</h3><p>Ajustes para melhorar a experiência nos jogos.</p></div>
+<div class="card reveal"><h3>Upgrade de hardware</h3><p>Instalação de SSD, memória RAM e componentes.</p></div>
+<div class="card reveal"><h3>Configuração de PC</h3><p>Instalação e configuração completa do computador.</p></div>
+</div>
+</section>
+
+<section class="benchmark" id="benchmark">
+<div class="section">
+<div class="tag">FERRAMENTA EXCLUSIVA</div>
+<h2>OPTIMAPC <span>BENCHMARK</span></h2>
+<p style="color:#aaa;font-size:12px">Teste o desempenho do seu computador diretamente pelo navegador.</p>
+
+<div class="benchmark-box">
+<div class="score">
+<span>PONTUAÇÃO GERAL</span>
+<strong id="score">--</strong>
+<small id="classification">AGUARDANDO TESTE</small>
+</div>
+
+<div class="result">
+<label>PROCESSADOR (CPU)</label><strong id="cpuScore">--</strong>
+<div class="bar"><div id="cpuBar"></div></div>
+</div>
+
+<div class="result">
+<label>GRÁFICOS (CANVAS 2D)</label><strong id="gpuScore">--</strong>
+<div class="bar"><div id="gpuBar"></div></div>
+</div>
+
+<div class="result">
+<label>NAVEGADOR</label><strong id="browserScore">--</strong>
+<div class="bar"><div id="browserBar"></div></div>
+</div>
+
+<div class="benchmark-info">
+<p id="memory">Memória: verificando...</p>
+<p id="platform">Plataforma: verificando...</p>
+</div>
+
+<button class="btn" id="startTest" style="display:block;margin:35px auto 0">
+▶ INICIAR TESTE DE DESEMPENHO
+</button>
+<p id="testStatus" style="text-align:center;color:#ed202b;font-size:10px;margin-top:15px"></p>
+</div>
+
+<p class="notice">IMPORTANTE: o teste de CPU executa cálculos JavaScript; o teste gráfico usa Canvas 2D e mede FPS; o teste do navegador mede processamento JavaScript. A pontuação é indicativa, não é comparável diretamente a benchmarks profissionais. A memória física livre não pode ser consultada de forma confiável. Nenhuma configuração é alterada e nenhum programa é instalado.</p>
+</div>
+</section>
+
+<section class="section" id="beneficios">
+<div class="tag">POR QUE ESCOLHER A OPTIMAPC?</div>
+<h2>SEU COMPUTADOR EM <span>OUTRO NÍVEL</span></h2>
+<div class="cards">
+<div class="card reveal"><h3>Mais velocidade</h3><p>Melhoria da resposta do sistema.</p></div>
+<div class="card reveal"><h3>Mais estabilidade</h3><p>Menos falhas e problemas de desempenho.</p></div>
+<div class="card reveal"><h3>Melhor desempenho</h3><p>Ajustes de acordo com seu equipamento.</p></div>
+<div class="card reveal"><h3>Menos travamentos</h3><p>Identificação de possíveis causas de lentidão.</p></div>
+<div class="card reveal"><h3>Suporte especializado</h3><p>Atendimento e orientação técnica.</p></div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="tag">PERGUNTAS FREQUENTES</div>
+<h2>TIRE SUAS <span>DÚVIDAS</span></h2>
+<div class="cards">
+<div class="card"><h3>O teste modifica meu PC?</h3><p>Não. Os testes são executados no navegador e não alteram as configurações.</p></div>
+<div class="card"><h3>O teste mede toda a RAM?</h3><p>Não. O navegador não disponibiliza a quantidade real de RAM livre de forma universal.</p></div>
+<div class="card"><h3>O resultado é profissional?</h3><p>É uma avaliação indicativa e não substitui benchmarks especializados.</p></div>
+</div>
+</section>
+
+<section class="contact" id="contato">
+<div class="tag">FALE CONOSCO</div>
+<h2>VAMOS ACELERAR <span>SEU PC?</span></h2>
+<p style="color:#aaa;font-size:12px">Vale Verde - Minas Gerais</p>
+
+<form id="contactForm">
+<input id="name" placeholder="Seu nome" required>
+<input id="phone" type="tel" placeholder="Seu WhatsApp" required>
+<select id="service">
+<option>Otimização de computador</option>
+<option>Remoção de vírus</option>
+<option>Otimização gamer</option>
+<option>Upgrade de SSD ou RAM</option>
+<option>Manutenção</option>
+<option>Outro serviço</option>
+</select>
+<textarea id="message" rows="4" placeholder="Descreva o que precisa"></textarea>
+<button class="btn" type="submit">ENVIAR PELO WHATSAPP ↗</button>
+</form>
+</section>
+
+<footer>
+<a href="#inicio" class="logo">OPTIMA<span>PC</span></a>
+<p>Desempenho em Máximo Nível.</p>
+<p>Vale Verde - Minas Gerais</p>
+<p>© 2026 OptimaPC - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// MENU RESPONSIVO
+document.getElementById('menuBtn').addEventListener('click',()=>{
+document.getElementById('menu').classList.toggle('open');
+});
+
+document.querySelectorAll('nav a').forEach(link=>{
+link.addEventListener('click',()=>{
+document.getElementById('menu').classList.remove('open');
+});
+});
+
+// ANIMAÇÕES DE ENTRADA
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// INFORMAÇÕES DISPONÍVEIS DO NAVEGADOR
+document.getElementById('memory').textContent=
+navigator.deviceMemory
+? 'Memória estimada do dispositivo: '+navigator.deviceMemory+' GB'
+: 'Memória física: informação não disponível neste navegador';
+
+document.getElementById('platform').textContent=
+'Plataforma: '+(navigator.userAgentData?.platform||navigator.platform||'Não identificada');
+
+// TESTE DE CPU
+function cpuTest(){
+const start=performance.now();
+let value=123456789;
+let operations=0;
+
+while(performance.now()-start<1200){
+for(let i=0;i<10000;i++){
+value=Math.imul(value,1664525)+1013904223;
+}
+operations+=10000;
+}
+
+const elapsed=performance.now()-start;
+const ops=operations/(elapsed/1000);
+
+return Math.max(0,Math.min(100,
+Math.round((Math.log10(Math.max(1,ops))-4.15)*38)
+));
+}
+
+// TESTE DE NAVEGADOR
+function browserTest(){
+const start=performance.now();
+let result=0;
+
+for(let i=1;i<=850000;i++){
+result+=Math.sqrt(i)*Math.sin(i%100);
+}
+
+const elapsed=performance.now()-start;
+
+return Math.max(0,Math.min(100,
+Math.round(12000/Math.max(1,elapsed))
+));
+}
+
+// TESTE GRÁFICO CANVAS 2D
+function gpuTest(){
+return new Promise(resolve=>{
+const canvas=document.createElement('canvas');
+canvas.width=600;
+canvas.height=300;
+const ctx=canvas.getContext('2d');
+
+if(!ctx){resolve(null);return;}
+
+let frames=0;
+const start=performance.now();
+
+function render(now){
+ctx.fillStyle='#080808';
+ctx.fillRect(0,0,600,300);
+
+for(let i=0;i<100;i++){
+const x=(i*57+now/10)%600;
+const y=(i*37+Math.sin(now/300+i)*50+300)%300;
+
+ctx.beginPath();
+ctx.arc(x,y,5+i%8,0,Math.PI*2);
+ctx.fillStyle='#ed202b';
+ctx.fill();
+}
+
+frames++;
+
+if(now-start<1500){
+requestAnimationFrame(render);
+}else{
+const fps=frames/((now-start)/1000);
+resolve(Math.min(100,Math.round(fps/60*100)));
+}
+}
+
+requestAnimationFrame(render);
+});
+}
+
+function displayResult(type,score){
+document.getElementById(type+'Score').textContent=score+'/100';
+document.getElementById(type+'Bar').style.width=score+'%';
+}
+
+// EXECUTAR BENCHMARK
+async function runBenchmark(){
+const button=document.getElementById('startTest');
+const status=document.getElementById('testStatus');
+
+button.disabled=true;
+button.textContent='EXECUTANDO TESTES...';
+status.textContent='Analisando seu computador...';
+
+document.getElementById('score').textContent='...';
+document.getElementById('classification').textContent='TESTE EM ANDAMENTO';
+
+try{
+const cpu=cpuTest();
+displayResult('cpu',cpu);
+status.textContent='Teste de CPU concluído. Avaliando gráficos...';
+
+const gpu=await gpuTest();
+
+if(gpu!==null){
+displayResult('gpu',gpu);
+}else{
+document.getElementById('gpuScore').textContent='N/D';
+document.getElementById('gpuBar').style.width='0%';
+}
+
+status.textContent='Testando navegador...';
+
+const browser=browserTest();
+displayResult('browser',browser);
+
+const scores=[cpu,browser];
+if(gpu!==null)scores.push(gpu);
+
+const total=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+
+document.getElementById('score').textContent=total;
+
+let classification;
+if(total<35)classification='DESEMPENHO BAIXO';
+else if(total<60)classification='DESEMPENHO MÉDIO';
+else if(total<82)classification='BOM DESEMPENHO';
+else classification='DESEMPENHO EXCELENTE';
+
+document.getElementById('classification').textContent=classification;
+status.textContent='✓ TESTE CONCLUÍDO COM SUCESSO';
+
+}catch(error){
+console.error(error);
+status.textContent='Não foi possível concluir o teste.';
+document.getElementById('classification').textContent='TESTE INCOMPLETO';
+}finally{
+button.disabled=false;
+button.textContent='↻ TESTAR NOVAMENTE';
+}
+}
+
+document.getElementById('startTest').addEventListener('click',runBenchmark);
+
+// FORMULÁRIO WHATSAPP
+document.getElementById('contactForm').addEventListener('submit',event=>{
+event.preventDefault();
+
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const service=document.getElementById('service').value;
+const message=document.getElementById('message').value.trim();
+
+// TROQUE PELO NÚMERO OFICIAL COM DDI E DDD
+const whatsapp='55DDDNÚMEROAQUI';
+
+if(whatsapp.includes('D')){
+alert('Configure seu número de WhatsApp no código antes de publicar.');
+return;
+}
+
+const text=
+`Olá! Meu nome é ${name}.
+Meu WhatsApp: ${phone}
+Serviço: ${service}
+Mensagem: ${message}`;
+
+window.open(
+'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(text),
+'_blank'
+);
+});
+</script>
+
+</body>
+</html>
