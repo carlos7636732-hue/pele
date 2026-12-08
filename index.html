@@ -1,414 +1,434 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>OptimaPC | Desempenho em Máximo Nível</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#090909;color:#fff;font-family:Arial,sans-serif}
-a{text-decoration:none;color:inherit}
-header{height:80px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #292929;position:sticky;top:0;z-index:10}
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span,h1 span,h2 span{color:#ed202b}
-nav{display:flex;gap:23px}
-nav a{font-size:12px;color:#bbb;transition:.3s}
-nav a:hover{color:#ed202b}
-.menu-btn{display:none;background:none;border:0;color:#fff;font-size:25px}
-.hero{min-height:620px;padding:100px 8%;display:flex;align-items:center;background:radial-gradient(circle at 85% 50%,#681219 0%,transparent 35%),linear-gradient(120deg,#090909,#171010)}
-.hero-content{max-width:700px}
-.tag{color:#ed202b;font-size:10px;font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(45px,7vw,78px);line-height:1;margin:25px 0}
-.hero p{color:#aaa;line-height:1.8;max-width:500px;margin-bottom:30px}
-.btn{display:inline-block;padding:16px 22px;background:#ed202b;border:1px solid #ed202b;color:white;font-weight:bold;font-size:11px;cursor:pointer;transition:.3s}
-.btn:hover{background:#ff303b;box-shadow:0 0 25px #ed202b88;transform:translateY(-3px)}
-.outline{background:transparent;margin-left:10px}
-.section{padding:100px 8%}
-h2{font-size:clamp(32px,5vw,49px);margin:20px 0 35px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:35px}
-.card{padding:30px;background:#141414;border:1px solid #292929;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:#ed202b;box-shadow:0 10px 30px #ed202b18}
-.card h3{margin-bottom:14px;font-size:17px}
-.card p{color:#999;font-size:12px;line-height:1.8}
-.benchmark{background:#110c0d;border-block:1px solid #451b20;padding:90px 0}
-.benchmark .section{padding-top:0;padding-bottom:0}
-.benchmark-box{background:#090909;border:1px solid #442326;padding:35px;margin-top:35px}
-.score{text-align:center;display:flex;flex-direction:column;gap:10px;margin-bottom:35px}
-.score span{color:#999;font-size:10px;letter-spacing:2px}
-.score strong{font-size:75px;color:#ed202b}
-.score small{font-size:11px;color:#bbb}
-.result{margin:25px 0}
-.result label{font-size:11px;font-weight:bold}
-.result strong{float:right;color:#ed202b}
-.bar{height:7px;background:#292929;margin-top:12px}
-.bar div{height:100%;width:0;background:#ed202b;box-shadow:0 0 12px #ed202b;transition:width 1s}
-.benchmark-info{display:flex;gap:30px;flex-wrap:wrap;color:#aaa;font-size:11px;margin-top:20px}
-.notice{font-size:10px;line-height:1.8;color:#888;margin-top:20px}
-.contact{padding:100px 8%;text-align:center;background:#101010}
-.contact form{max-width:500px;margin:35px auto;display:flex;flex-direction:column;gap:15px}
-.contact input,.contact select,.contact textarea{padding:15px;background:#181818;border:1px solid #333;color:white;outline:none}
-.contact input:focus,.contact textarea:focus,.contact select:focus{border-color:#ed202b}
-.contact textarea{resize:vertical}
-footer{padding:35px 8%;text-align:center;background:#080808;border-top:1px solid #292929}
-footer p{font-size:11px;color:#777;margin-top:12px}
-.reveal{opacity:0;transform:translateY(20px);transition:.7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:800px){
-header{padding:0 5%}
-.menu-btn{display:block}
-nav{display:none;position:absolute;top:80px;left:0;width:100%;background:#101010;padding:25px;flex-direction:column}
-nav.open{display:flex}
-.cards{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:550px){
-.hero{padding:85px 6%}
-.section{padding:70px 6%}
-.cards{grid-template-columns:1fr}
-.outline{margin:12px 0 0}
-.benchmark-box{padding:20px 14px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgendaLab | Sala de Informática</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-<a href="#inicio" class="logo">OPTIMA<span>PC</span></a>
-<button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-<nav id="menu">
-<a href="#inicio">Início</a>
-<a href="#servicos">Serviços</a>
-<a href="#benchmark">Teste de Desempenho</a>
-<a href="#beneficios">Benefícios</a>
-<a href="#faq">Perguntas</a>
-<a href="#contato">Contato</a>
-</nav>
-</header>
+    <!-- LOGIN -->
+    <section id="loginScreen" class="login-screen">
+        <div class="login-visual">
+            <div class="brand">
+                <div class="brand-icon">A</div>
+                <span>Agenda<span class="brand-light">Lab</span></span>
+            </div>
 
-<section class="hero" id="inicio">
-<div class="hero-content reveal">
-<div class="tag">TECNOLOGIA • PERFORMANCE • QUALIDADE</div>
-<h1>SEU PC MAIS <span>RÁPIDO,</span><br>ESTÁVEL E POTENTE!</h1>
-<p>Otimização, manutenção e melhoria de desempenho para computadores e notebooks. Seu computador merece entregar o máximo.</p>
-<a href="#contato" class="btn">SOLICITAR OTIMIZAÇÃO ↗</a>
-<a href="#benchmark" class="btn outline">TESTAR MEU PC</a>
-</div>
-</section>
+            <div class="login-message">
+                <span class="eyebrow">GESTÃO ESCOLAR INTELIGENTE</span>
+                <h1>Organize. Agende.<br><span>Conecte.</span></h1>
+                <p>Uma maneira mais simples e eficiente de organizar o uso da sala de informática.</p>
+            </div>
 
-<section class="section" id="servicos">
-<div class="tag">NOSSAS SOLUÇÕES</div>
-<h2>SERVIÇOS <span>ESPECIALIZADOS</span></h2>
-<div class="cards">
-<div class="card reveal"><h3>Limpeza e otimização</h3><p>Remoção de arquivos desnecessários e ajustes do Windows.</p></div>
-<div class="card reveal"><h3>Remoção de vírus</h3><p>Verificação e remoção de ameaças e malwares.</p></div>
-<div class="card reveal"><h3>Atualização de drivers</h3><p>Atualização e configuração de componentes.</p></div>
-<div class="card reveal"><h3>Otimização gamer</h3><p>Ajustes para melhorar a experiência nos jogos.</p></div>
-<div class="card reveal"><h3>Upgrade de hardware</h3><p>Instalação de SSD, memória RAM e componentes.</p></div>
-<div class="card reveal"><h3>Configuração de PC</h3><p>Instalação e configuração completa do computador.</p></div>
-</div>
-</section>
+            <div class="login-footer">Sistema de gerenciamento escolar</div>
+        </div>
 
-<section class="benchmark" id="benchmark">
-<div class="section">
-<div class="tag">FERRAMENTA EXCLUSIVA</div>
-<h2>OPTIMAPC <span>BENCHMARK</span></h2>
-<p style="color:#aaa;font-size:12px">Teste o desempenho do seu computador diretamente pelo navegador.</p>
+        <div class="login-form-area">
+            <form id="loginForm" class="login-card">
+                <span class="eyebrow">BEM-VINDO AO SISTEMA</span>
+                <h2>Acesse sua conta</h2>
+                <p>Entre com seus dados para continuar.</p>
 
-<div class="benchmark-box">
-<div class="score">
-<span>PONTUAÇÃO GERAL</span>
-<strong id="score">--</strong>
-<small id="classification">AGUARDANDO TESTE</small>
-</div>
+                <label for="loginEmail">E-mail</label>
+                <input id="loginEmail" type="email"
+                    placeholder="seuemail@escola.com" required>
 
-<div class="result">
-<label>PROCESSADOR (CPU)</label><strong id="cpuScore">--</strong>
-<div class="bar"><div id="cpuBar"></div></div>
-</div>
+                <label for="loginPassword">Senha</label>
+                <input id="loginPassword" type="password"
+                    placeholder="Digite sua senha" required>
 
-<div class="result">
-<label>GRÁFICOS (CANVAS 2D)</label><strong id="gpuScore">--</strong>
-<div class="bar"><div id="gpuBar"></div></div>
-</div>
+                <button class="primary-button full-button" type="submit">
+                    Entrar no sistema
+                </button>
 
-<div class="result">
-<label>NAVEGADOR</label><strong id="browserScore">--</strong>
-<div class="bar"><div id="browserBar"></div></div>
-</div>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </section>
 
-<div class="benchmark-info">
-<p id="memory">Memória: verificando...</p>
-<p id="platform">Plataforma: verificando...</p>
-</div>
+    <!-- SISTEMA -->
+    <div id="appScreen" class="app-screen hidden">
 
-<button class="btn" id="startTest" style="display:block;margin:35px auto 0">
-▶ INICIAR TESTE DE DESEMPENHO
-</button>
-<p id="testStatus" style="text-align:center;color:#ed202b;font-size:10px;margin-top:15px"></p>
-</div>
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">A</div>
+                <span>Agenda<span class="brand-light">Lab</span></span>
+            </div>
 
-<p class="notice">IMPORTANTE: o teste de CPU executa cálculos JavaScript; o teste gráfico usa Canvas 2D e mede FPS; o teste do navegador mede processamento JavaScript. A pontuação é indicativa, não é comparável diretamente a benchmarks profissionais. A memória física livre não pode ser consultada de forma confiável. Nenhuma configuração é alterada e nenhum programa é instalado.</p>
-</div>
-</section>
+            <div class="menu-label">MENU PRINCIPAL</div>
 
-<section class="section" id="beneficios">
-<div class="tag">POR QUE ESCOLHER A OPTIMAPC?</div>
-<h2>SEU COMPUTADOR EM <span>OUTRO NÍVEL</span></h2>
-<div class="cards">
-<div class="card reveal"><h3>Mais velocidade</h3><p>Melhoria da resposta do sistema.</p></div>
-<div class="card reveal"><h3>Mais estabilidade</h3><p>Menos falhas e problemas de desempenho.</p></div>
-<div class="card reveal"><h3>Melhor desempenho</h3><p>Ajustes de acordo com seu equipamento.</p></div>
-<div class="card reveal"><h3>Menos travamentos</h3><p>Identificação de possíveis causas de lentidão.</p></div>
-<div class="card reveal"><h3>Suporte especializado</h3><p>Atendimento e orientação técnica.</p></div>
-</div>
-</section>
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> Visão geral
+            </button>
 
-<section class="section" id="faq">
-<div class="tag">PERGUNTAS FREQUENTES</div>
-<h2>TIRE SUAS <span>DÚVIDAS</span></h2>
-<div class="cards">
-<div class="card"><h3>O teste modifica meu PC?</h3><p>Não. Os testes são executados no navegador e não alteram as configurações.</p></div>
-<div class="card"><h3>O teste mede toda a RAM?</h3><p>Não. O navegador não disponibiliza a quantidade real de RAM livre de forma universal.</p></div>
-<div class="card"><h3>O resultado é profissional?</h3><p>É uma avaliação indicativa e não substitui benchmarks especializados.</p></div>
-</div>
-</section>
+            <button class="nav-item" data-page="reservations">
+                <span>▤</span> Agendamentos
+            </button>
 
-<section class="contact" id="contato">
-<div class="tag">FALE CONOSCO</div>
-<h2>VAMOS ACELERAR <span>SEU PC?</span></h2>
-<p style="color:#aaa;font-size:12px">Vale Verde - Minas Gerais</p>
+            <button class="nav-item" data-page="calendar">
+                <span>▦</span> Calendário
+            </button>
 
-<form id="contactForm">
-<input id="name" placeholder="Seu nome" required>
-<input id="phone" type="tel" placeholder="Seu WhatsApp" required>
-<select id="service">
-<option>Otimização de computador</option>
-<option>Remoção de vírus</option>
-<option>Otimização gamer</option>
-<option>Upgrade de SSD ou RAM</option>
-<option>Manutenção</option>
-<option>Outro serviço</option>
-</select>
-<textarea id="message" rows="4" placeholder="Descreva o que precisa"></textarea>
-<button class="btn" type="submit">ENVIAR PELO WHATSAPP ↗</button>
-</form>
-</section>
+            <button class="nav-item" data-page="new">
+                <span>＋</span> Novo agendamento
+            </button>
 
-<footer>
-<a href="#inicio" class="logo">OPTIMA<span>PC</span></a>
-<p>Desempenho em Máximo Nível.</p>
-<p>Vale Verde - Minas Gerais</p>
-<p>© 2026 OptimaPC - Todos os direitos reservados.</p>
-</footer>
+            <div id="adminMenu">
+                <div class="menu-label">ADMINISTRAÇÃO</div>
 
-<script>
-// MENU RESPONSIVO
-document.getElementById('menuBtn').addEventListener('click',()=>{
-document.getElementById('menu').classList.toggle('open');
-});
+                <button class="nav-item" data-page="teachers">
+                    <span>♙</span> Professores
+                </button>
 
-document.querySelectorAll('nav a').forEach(link=>{
-link.addEventListener('click',()=>{
-document.getElementById('menu').classList.remove('open');
-});
-});
+                <button class="nav-item" data-page="classes">
+                    <span>▣</span> Turmas
+                </button>
+            </div>
 
-// ANIMAÇÕES DE ENTRADA
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add('visible');
-observer.unobserve(entry.target);
-}
-});
-},{threshold:.12});
+            <div class="sidebar-bottom">
+                <div class="user-mini">
+                    <div class="avatar" id="userAvatar">U</div>
+                    <div>
+                        <strong id="userName">Usuário</strong>
+                        <small id="userRole">Professor</small>
+                    </div>
+                </div>
 
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+                <button id="logoutButton" class="logout-button">
+                    ↪ Sair da conta
+                </button>
+            </div>
+        </aside>
 
-// INFORMAÇÕES DISPONÍVEIS DO NAVEGADOR
-document.getElementById('memory').textContent=
-navigator.deviceMemory
-? 'Memória estimada do dispositivo: '+navigator.deviceMemory+' GB'
-: 'Memória física: informação não disponível neste navegador';
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="topbar-label">PAINEL DE CONTROLE</span>
+                    <h2 id="pageTitle">Visão geral</h2>
+                </div>
 
-document.getElementById('platform').textContent=
-'Plataforma: '+(navigator.userAgentData?.platform||navigator.platform||'Não identificada');
+                <div class="topbar-right">
+                    <div class="status-indicator">
+                        <span></span> Sistema online
+                    </div>
+                    <button class="top-new-button" id="topNewButton">
+                        + Novo agendamento
+                    </button>
+                </div>
+            </header>
 
-// TESTE DE CPU
-function cpuTest(){
-const start=performance.now();
-let value=123456789;
-let operations=0;
+            <div class="content-area">
 
-while(performance.now()-start<1200){
-for(let i=0;i<10000;i++){
-value=Math.imul(value,1664525)+1013904223;
-}
-operations+=10000;
-}
+                <!-- DASHBOARD -->
+                <section id="page-dashboard" class="page">
+                    <div class="welcome-area">
+                        <div>
+                            <span class="eyebrow">ÁREA DE TRABALHO</span>
+                            <h1>Olá, <span id="welcomeName">usuário</span>!</h1>
+                            <p>Acompanhe os agendamentos da sala de informática.</p>
+                        </div>
+                    </div>
 
-const elapsed=performance.now()-start;
-const ops=operations/(elapsed/1000);
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-icon blue">▤</div>
+                            <span>Agendamentos ativos</span>
+                            <strong id="statTotal">0</strong>
+                            <small>Reservas confirmadas</small>
+                        </article>
 
-return Math.max(0,Math.min(100,
-Math.round((Math.log10(Math.max(1,ops))-4.15)*38)
-));
-}
+                        <article class="stat-card">
+                            <div class="stat-icon green">◷</div>
+                            <span>Agendamentos de hoje</span>
+                            <strong id="statToday">0</strong>
+                            <small>Reservas para hoje</small>
+                        </article>
 
-// TESTE DE NAVEGADOR
-function browserTest(){
-const start=performance.now();
-let result=0;
+                        <article class="stat-card admin-stat">
+                            <div class="stat-icon purple">♙</div>
+                            <span>Professores</span>
+                            <strong id="statTeachers">0</strong>
+                            <small>Usuários cadastrados</small>
+                        </article>
 
-for(let i=1;i<=850000;i++){
-result+=Math.sqrt(i)*Math.sin(i%100);
-}
+                        <article class="stat-card">
+                            <div class="stat-icon orange">▣</div>
+                            <span>Turmas cadastradas</span>
+                            <strong id="statClasses">0</strong>
+                            <small>Turmas disponíveis</small>
+                        </article>
+                    </div>
 
-const elapsed=performance.now()-start;
+                    <div class="section-heading">
+                        <div>
+                            <h3>Próximos agendamentos</h3>
+                            <p>Confira as próximas reservas da sala.</p>
+                        </div>
+                        <button class="text-button" data-go="reservations">
+                            Ver todos →
+                        </button>
+                    </div>
 
-return Math.max(0,Math.min(100,
-Math.round(12000/Math.max(1,elapsed))
-));
-}
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Professor</th>
+                                        <th>Turma</th>
+                                        <th>Atividade</th>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
 
-// TESTE GRÁFICO CANVAS 2D
-function gpuTest(){
-return new Promise(resolve=>{
-const canvas=document.createElement('canvas');
-canvas.width=600;
-canvas.height=300;
-const ctx=canvas.getContext('2d');
+                <!-- AGENDAMENTOS -->
+                <section id="page-reservations" class="page hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Todos os agendamentos</h3>
+                            <p>Consulte e gerencie as reservas da sala.</p>
+                        </div>
+                        <button class="primary-button" data-go="new">
+                            + Novo agendamento
+                        </button>
+                    </div>
 
-if(!ctx){resolve(null);return;}
+                    <div class="filter-bar">
+                        <input type="date" id="filterDate">
+                        <button class="secondary-button" id="filterButton">
+                            Filtrar
+                        </button>
+                        <button class="secondary-button" id="clearFilter">
+                            Limpar
+                        </button>
+                    </div>
 
-let frames=0;
-const start=performance.now();
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Professor</th>
+                                        <th>Turma</th>
+                                        <th>Atividade</th>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reservationsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
 
-function render(now){
-ctx.fillStyle='#080808';
-ctx.fillRect(0,0,600,300);
+                <!-- CALENDÁRIO -->
+                <section id="page-calendar" class="page hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Calendário de reservas</h3>
+                            <p>Visualize os dias com agendamentos.</p>
+                        </div>
+                        <button class="primary-button" data-go="new">
+                            + Reservar horário
+                        </button>
+                    </div>
 
-for(let i=0;i<100;i++){
-const x=(i*57+now/10)%600;
-const y=(i*37+Math.sin(now/300+i)*50+300)%300;
+                    <div class="calendar-card">
+                        <div class="calendar-header">
+                            <button id="previousMonth">←</button>
+                            <h3 id="calendarTitle">Mês</h3>
+                            <button id="nextMonth">→</button>
+                        </div>
 
-ctx.beginPath();
-ctx.arc(x,y,5+i%8,0,Math.PI*2);
-ctx.fillStyle='#ed202b';
-ctx.fill();
-}
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </div>
+                </section>
 
-frames++;
+                <!-- NOVO AGENDAMENTO -->
+                <section id="page-new" class="page hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Novo agendamento</h3>
+                            <p>Preencha os dados para reservar a sala.</p>
+                        </div>
+                    </div>
 
-if(now-start<1500){
-requestAnimationFrame(render);
-}else{
-const fps=frames/((now-start)/1000);
-resolve(Math.min(100,Math.round(fps/60*100)));
-}
-}
+                    <form id="reservationForm" class="form-card">
+                        <div class="form-section-title">
+                            <span>01</span>
+                            <div>
+                                <h3>Informações da reserva</h3>
+                                <p>Informe os dados da utilização da sala.</p>
+                            </div>
+                        </div>
 
-requestAnimationFrame(render);
-});
-}
+                        <div class="form-grid">
+                            <div class="field full-field">
+                                <label for="reservationSubject">Atividade / Disciplina *</label>
+                                <input id="reservationSubject" required
+                                    placeholder="Ex.: Aula de informática">
+                            </div>
 
-function displayResult(type,score){
-document.getElementById(type+'Score').textContent=score+'/100';
-document.getElementById(type+'Bar').style.width=score+'%';
-}
+                            <div class="field">
+                                <label for="reservationClass">Turma *</label>
+                                <select id="reservationClass" required>
+                                    <option value="">Selecione uma turma</option>
+                                </select>
+                            </div>
 
-// EXECUTAR BENCHMARK
-async function runBenchmark(){
-const button=document.getElementById('startTest');
-const status=document.getElementById('testStatus');
+                            <div class="field">
+                                <label>Professor responsável</label>
+                                <input id="reservationTeacher" disabled>
+                            </div>
 
-button.disabled=true;
-button.textContent='EXECUTANDO TESTES...';
-status.textContent='Analisando seu computador...';
+                            <div class="field">
+                                <label for="reservationDate">Data *</label>
+                                <input id="reservationDate" type="date" required>
+                            </div>
 
-document.getElementById('score').textContent='...';
-document.getElementById('classification').textContent='TESTE EM ANDAMENTO';
+                            <div class="field">
+                                <label for="reservationStart">Horário inicial *</label>
+                                <input id="reservationStart" type="time" required>
+                            </div>
 
-try{
-const cpu=cpuTest();
-displayResult('cpu',cpu);
-status.textContent='Teste de CPU concluído. Avaliando gráficos...';
+                            <div class="field">
+                                <label for="reservationEnd">Horário final *</label>
+                                <input id="reservationEnd" type="time" required>
+                            </div>
 
-const gpu=await gpuTest();
+                            <div class="field full-field">
+                                <label for="reservationDescription">Observações</label>
+                                <textarea id="reservationDescription"
+                                    rows="4"
+                                    placeholder="Descreva o objetivo da utilização da sala..."></textarea>
+                            </div>
+                        </div>
 
-if(gpu!==null){
-displayResult('gpu',gpu);
-}else{
-document.getElementById('gpuScore').textContent='N/D';
-document.getElementById('gpuBar').style.width='0%';
-}
+                        <div id="reservationMessage"></div>
 
-status.textContent='Testando navegador...';
+                        <div class="form-actions">
+                            <button type="button" class="secondary-button"
+                                data-go="dashboard">Cancelar</button>
+                            <button type="submit" class="primary-button">
+                                Confirmar agendamento
+                            </button>
+                        </div>
+                    </form>
+                </section>
 
-const browser=browserTest();
-displayResult('browser',browser);
+                <!-- PROFESSORES -->
+                <section id="page-teachers" class="page hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Professores</h3>
+                            <p>Cadastre os usuários que poderão utilizar o sistema.</p>
+                        </div>
+                    </div>
 
-const scores=[cpu,browser];
-if(gpu!==null)scores.push(gpu);
+                    <form id="teacherForm" class="form-card compact-form">
+                        <h3>Cadastrar professor</h3>
 
-const total=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Nome completo *</label>
+                                <input id="teacherName" required>
+                            </div>
 
-document.getElementById('score').textContent=total;
+                            <div class="field">
+                                <label>E-mail *</label>
+                                <input id="teacherEmail" type="email" required>
+                            </div>
 
-let classification;
-if(total<35)classification='DESEMPENHO BAIXO';
-else if(total<60)classification='DESEMPENHO MÉDIO';
-else if(total<82)classification='BOM DESEMPENHO';
-else classification='DESEMPENHO EXCELENTE';
+                            <div class="field">
+                                <label>Senha inicial *</label>
+                                <input id="teacherPassword" type="password"
+                                    minlength="6" required>
+                            </div>
 
-document.getElementById('classification').textContent=classification;
-status.textContent='✓ TESTE CONCLUÍDO COM SUCESSO';
+                            <div class="field">
+                                <label>Tipo de acesso</label>
+                                <select id="teacherRole">
+                                    <option value="professor">Professor</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
 
-}catch(error){
-console.error(error);
-status.textContent='Não foi possível concluir o teste.';
-document.getElementById('classification').textContent='TESTE INCOMPLETO';
-}finally{
-button.disabled=false;
-button.textContent='↻ TESTAR NOVAMENTE';
-}
-}
+                        <button class="primary-button" type="submit">
+                            Cadastrar professor
+                        </button>
+                        <div id="teacherMessage"></div>
+                    </form>
 
-document.getElementById('startTest').addEventListener('click',runBenchmark);
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>E-mail</th>
+                                        <th>Permissão</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teachersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
 
-// FORMULÁRIO WHATSAPP
-document.getElementById('contactForm').addEventListener('submit',event=>{
-event.preventDefault();
+                <!-- TURMAS -->
+                <section id="page-classes" class="page hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h3>Turmas</h3>
+                            <p>Gerencie as turmas disponíveis para agendamento.</p>
+                        </div>
+                    </div>
 
-const name=document.getElementById('name').value.trim();
-const phone=document.getElementById('phone').value.trim();
-const service=document.getElementById('service').value;
-const message=document.getElementById('message').value.trim();
+                    <form id="classForm" class="form-card compact-form">
+                        <h3>Cadastrar turma</h3>
+                        <div class="field">
+                            <label>Nome da turma *</label>
+                            <input id="className"
+                                placeholder="Ex.: 2º Ano A" required>
+                        </div>
+                        <button class="primary-button" type="submit">
+                            Adicionar turma
+                        </button>
+                        <div id="classMessage"></div>
+                    </form>
 
-// TROQUE PELO NÚMERO OFICIAL COM DDI E DDD
-const whatsapp='55DDDNÚMEROAQUI';
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Turma</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="classesTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
 
-if(whatsapp.includes('D')){
-alert('Configure seu número de WhatsApp no código antes de publicar.');
-return;
-}
+            </div>
+        </main>
+    </div>
 
-const text=
-`Olá! Meu nome é ${name}.
-Meu WhatsApp: ${phone}
-Serviço: ${service}
-Mensagem: ${message}`;
+    <div id="toast" class="toast"></div>
 
-window.open(
-'https://wa.me/'+whatsapp+'?text='+encodeURIComponent(text),
-'_blank'
-);
-});
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>
