@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -457,14 +456,22 @@ $('formReserva').addEventListener('submit', e => {
     observacoes: $('observacoes').value.trim()
   };
 
-  const conflito = reservas.find(r =>
-    r.data === reserva.data &&
-    reserva.inicio < (r.fim || '00:00') &&
-    reserva.fim > (r.inicio || '00:00')
-  );
+  // Só considera reservas antigas que tenham data e intervalo completo e válido.
+  // Registros sem início ou término não podem ser tratados como 00:00.
+  const conflito = reservas.find(r => {
+    const intervaloExistenteValido =
+      typeof r.inicio === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.inicio) &&
+      typeof r.fim === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.fim) &&
+      r.inicio < r.fim;
+
+    if (r.data !== reserva.data || !intervaloExistenteValido) return false;
+
+    // Há conflito quando os intervalos se sobrepõem.
+    return reserva.inicio < r.fim && reserva.fim > r.inicio;
+  });
 
   if (conflito) {
-    alert(`Este horário já está reservado por ${conflito.professor}, das ${conflito.inicio} às ${conflito.fim}.`);
+    alert(`Este horário já está reservado por ${conflito.professor || 'outro professor'}, das ${conflito.inicio} às ${conflito.fim}.`);
     return;
   }
 
