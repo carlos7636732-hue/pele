@@ -4,213 +4,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AgendaLab | Sala de Informática</title>
+<title>Agendamentos | Sala de Informática</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --bg: #07110e;
-  --panel: #101e19;
-  --panel2: #142720;
-  --green: #20d68b;
-  --green-dark: #0b9e65;
-  --text: #f2fff8;
-  --muted: #91a99c;
-  --border: #244237;
-  --red: #ff5c69;
+  --green: #16a34a;
+  --green-light: #22c55e;
+  --bg: #0b1110;
+  --panel: #121c19;
+  --panel2: #182521;
+  --border: #263b32;
+  --text: #f0fdf4;
+  --muted: #91a69a;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
 body {
+  font-family: Inter, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
 }
 
-.app {
-  display: flex;
-  min-height: 100vh;
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
 }
 
 .sidebar {
-  width: 245px;
-  background: #0b1712;
+  width: 250px;
+  background: #101a16;
   border-right: 1px solid var(--border);
   padding: 28px 18px;
-  flex-shrink: 0;
+  position: fixed;
+  inset: 0 auto 0 0;
 }
 
 .logo {
   font-size: 25px;
   font-weight: 800;
-  color: var(--green);
-  margin-bottom: 7px;
+  margin: 0 0 8px 8px;
 }
 
 .logo span {
-  color: white;
+  color: var(--green-light);
 }
 
 .subtitle {
   color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  margin-bottom: 40px;
+  font-size: 12px;
+  margin: 0 0 36px 8px;
 }
 
 .nav-title {
-  color: #6e8a7b;
+  color: #71877a;
   font-size: 10px;
+  font-weight: 700;
   letter-spacing: 1.5px;
-  margin: 20px 10px 12px;
+  margin: 25px 10px 12px;
 }
 
-.nav-btn {
-  display: block;
+.nav button {
+  display: flex;
   width: 100%;
-  border: 0;
+  padding: 13px 14px;
   background: transparent;
-  color: #a9c0b3;
-  padding: 14px;
-  border-radius: 10px;
+  color: var(--muted);
+  border-radius: 9px;
   text-align: left;
-  cursor: pointer;
-  font-size: 14px;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  transition: .2s;
 }
 
-.nav-btn:hover,
-.nav-btn.active {
-  background: #17382a;
-  color: var(--green);
+.nav button:hover,
+.nav button.active {
+  background: #183a28;
+  color: #86efac;
 }
 
 .main {
-  flex: 1;
+  margin-left: 250px;
   padding: 35px;
-  min-width: 0;
+  max-width: 1500px;
 }
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
   margin-bottom: 30px;
+  gap: 15px;
 }
 
 .topbar h1 {
-  font-size: 27px;
+  font-size: 26px;
 }
 
 .topbar p {
   color: var(--muted);
-  margin-top: 7px;
   font-size: 13px;
-}
-
-.status {
-  background: #123c2b;
-  color: var(--green);
-  border: 1px solid #226c4c;
-  padding: 9px 14px;
-  border-radius: 30px;
-  font-size: 12px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
+  margin-top: 7px;
 }
 
 .panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 23px;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
 }
 
 .panel h2 {
-  font-size: 18px;
+  font-size: 17px;
   margin-bottom: 7px;
 }
 
-.panel-desc {
+.panel-description {
   color: var(--muted);
   font-size: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 23px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .field {
-  margin-bottom: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
-label {
-  display: block;
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
   font-size: 12px;
-  color: #b7cfc1;
-  margin-bottom: 8px;
+  color: #c4d5ca;
+  font-weight: 600;
 }
 
-input,
-select {
+.field input,
+.field select {
   width: 100%;
   padding: 13px;
-  border-radius: 9px;
-  background: #091610;
+  background: #0b1410;
+  color: white;
   border: 1px solid var(--border);
-  color: white;
+  border-radius: 8px;
   outline: none;
-  font-size: 13px;
 }
 
-input:focus,
-select:focus {
-  border-color: var(--green);
+.field input:focus,
+.field select:focus {
+  border-color: var(--green-light);
 }
 
-select option,
-select optgroup {
-  background: #102019;
-  color: white;
+.field select option {
+  background: #101a16;
 }
 
-button.primary {
-  width: 100%;
-  border: none;
+.primary-btn {
   background: var(--green);
-  color: #062016;
-  font-weight: 800;
-  padding: 14px;
-  border-radius: 9px;
-  cursor: pointer;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
   transition: .2s;
 }
 
-button.primary:hover {
-  background: #54efad;
+.primary-btn:hover {
+  background: #15803d;
   transform: translateY(-1px);
 }
 
-.message {
-  margin-top: 14px;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.message.error {
-  color: var(--red);
-}
-
-.message.success {
-  color: var(--green);
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
 }
 
 .table-wrap {
@@ -225,41 +212,114 @@ table {
 
 th {
   text-align: left;
-  color: #829b8d;
+  color: var(--muted);
   font-size: 11px;
-  padding: 13px 10px;
+  font-weight: 600;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--border);
 }
 
 td {
-  padding: 15px 10px;
-  border-bottom: 1px solid #1d3429;
+  padding: 15px 12px;
+  border-bottom: 1px solid #203129;
   font-size: 12px;
-  color: #dcece3;
+  color: #dcebe1;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.time {
+  color: #86efac;
+  font-weight: 700;
+}
+
+.creator {
+  color: #bbf7d0;
+}
+
+.delete-btn {
+  background: #3a1b1b;
+  color: #fca5a5;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 11px;
 }
 
 .empty {
-  text-align: center;
+  padding: 35px;
   color: var(--muted);
-  padding: 35px 10px;
+  text-align: center;
+  font-size: 13px;
 }
 
-.tag {
-  display: inline-block;
-  background: #153b2b;
-  color: var(--green);
-  border-radius: 5px;
-  padding: 5px 8px;
-  font-size: 10px;
+.filter-row {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.delete {
-  background: #421d22;
-  color: #ff8790;
-  border: 1px solid #713039;
-  border-radius: 6px;
-  padding: 7px 9px;
-  cursor: pointer;
+.filter-row .field {
+  max-width: 250px;
+  flex: 1;
+}
+
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.teacher-card {
+  padding: 18px;
+  border-radius: 10px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+
+.teacher-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #17452b;
+  color: #86efac;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.teacher-card strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.teacher-card small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 15px;
+  display: none;
+}
+
+.message.error {
+  display: block;
+  color: #fecaca;
+  background: #451c1c;
+}
+
+.message.success {
+  display: block;
+  color: #bbf7d0;
+  background: #153c25;
 }
 
 .page {
@@ -270,65 +330,10 @@ td {
   display: block;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-bottom: 22px;
-}
-
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 18px;
-  border-radius: 12px;
-}
-
-.stat small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 25px;
-  color: var(--green);
-  margin-top: 9px;
-}
-
-.teacher-card {
-  padding: 15px;
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-.teacher-card strong {
-  color: var(--green);
-}
-
-.teacher-card p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-@media (max-width: 1000px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 700px) {
-  .app {
-    display: block;
-  }
-
+@media(max-width: 800px) {
   .sidebar {
+    position: relative;
     width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
     padding: 18px;
   }
 
@@ -336,331 +341,407 @@ td {
     margin-bottom: 15px;
   }
 
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
   .nav-title {
     display: none;
   }
 
-  .nav-btn {
-    display: inline-block;
+  .nav button {
     width: auto;
-    margin: 5px 3px 0 0;
+    margin: 0;
     padding: 10px;
   }
 
   .main {
-    padding: 20px 14px;
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
   }
 
   .topbar {
     align-items: flex-start;
     flex-direction: column;
   }
+}
 
-  .stats {
-    grid-template-columns: 1fr;
+@media(max-width: 480px) {
+  .panel {
+    padding: 17px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-row .field {
+    max-width: none;
   }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
-  <aside class="sidebar">
-    <div class="logo">Agenda<span>Lab</span></div>
-    <div class="subtitle">GESTÃO DA SALA DE INFORMÁTICA</div>
+<aside class="sidebar">
+  <div class="logo">Sala<span>Info</span></div>
+  <div class="subtitle">GESTÃO DA SALA DE INFORMÁTICA</div>
 
-    <div class="nav-title">MENU PRINCIPAL</div>
+  <div class="nav-title">MENU PRINCIPAL</div>
 
-    <button class="nav-btn active" onclick="showPage('agendamentos', this)">
-      ▦ Agendamentos
-    </button>
+  <nav class="nav">
+    <button class="active" data-page="bookings">▤ Agendamentos</button>
+    <button data-page="calendar">▦ Calendário</button>
+    <button data-page="teachers">♙ Professores</button>
+  </nav>
+</aside>
 
-    <button class="nav-btn" onclick="showPage('calendario', this)">
-      ▣ Calendário
-    </button>
+<main class="main">
 
-    <button class="nav-btn" onclick="showPage('professores', this)">
-      ◉ Professores
-    </button>
-  </aside>
-
-  <main class="main">
-
-    <div class="topbar">
-      <div>
-        <h1 id="pageTitle">Agendamentos</h1>
-        <p>Organize e acompanhe as reservas da sala de informática.</p>
-      </div>
-
-      <div class="status">● Sistema conectado</div>
+  <header class="topbar">
+    <div>
+      <h1 id="pageTitle">Agendamentos</h1>
+      <p>Organize os horários da sala de informática.</p>
     </div>
+  </header>
 
-    <!-- AGENDAMENTOS -->
-    <section class="page active" id="agendamentos">
+  <section class="page active" id="page-bookings">
 
-      <div class="stats">
-        <div class="stat">
-          <small>Total de agendamentos</small>
-          <strong id="totalBookings">0</strong>
-        </div>
+    <div class="panel">
+      <h2>Novo agendamento</h2>
+      <p class="panel-description">
+        Preencha os dados para reservar um horário na sala de informática.
+      </p>
 
-        <div class="stat">
-          <small>Professores cadastrados</small>
-          <strong id="totalTeachers">0</strong>
-        </div>
+      <div id="bookingMessage" class="message"></div>
 
-        <div class="stat">
-          <small>Turmas atendidas</small>
-          <strong id="totalClasses">0</strong>
-        </div>
-      </div>
+      <form id="bookingForm">
+        <div class="form-grid">
 
-      <div class="grid">
-
-        <div class="panel">
-          <h2>Novo agendamento</h2>
-          <p class="panel-desc">Preencha os dados para reservar a sala.</p>
-
-          <form id="bookingForm">
-
-            <div class="field">
-              <label for="bookingDate">Data da aula</label>
-              <input type="date" id="bookingDate" required>
-            </div>
-
-            <div class="field">
-              <label for="bookingTime">Horário de início da aula</label>
-              <select id="bookingTime" required>
-                <option value="">Selecione o horário</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="teacherName">Nome do professor</label>
-              <input
-                type="text"
-                id="teacherName"
-                placeholder="Digite o nome do professor"
-                required
-                maxlength="80"
-              >
-            </div>
-
-            <div class="field">
-              <label for="bookingClass">Turma</label>
-
-              <select id="bookingClass" required>
-                <option value="">Selecione a turma</option>
-
-                <optgroup label="ENSINO FUNDAMENTAL - REGULAR">
-                  <option>6º Ano - Regular</option>
-                  <option>7º Ano - Regular</option>
-                  <option>8º Ano - Regular</option>
-                  <option>9º Ano - Regular</option>
-                </optgroup>
-
-                <optgroup label="ENSINO FUNDAMENTAL - INTEGRAL">
-                  <option>6º Ano - Integral</option>
-                  <option>7º Ano - Integral</option>
-                  <option>8º Ano - Integral</option>
-                  <option>9º Ano - Integral</option>
-                </optgroup>
-
-                <optgroup label="ENSINO MÉDIO - REGULAR">
-                  <option>1º Ano do Ensino Médio - Regular</option>
-                  <option>2º Ano do Ensino Médio - Regular</option>
-                  <option>3º Ano do Ensino Médio - Regular</option>
-                </optgroup>
-
-                <optgroup label="ENSINO MÉDIO - INTEGRAL">
-                  <option>1º Ano do Ensino Médio - Integral</option>
-                  <option>2º Ano do Ensino Médio - Integral</option>
-                  <option>3º Ano do Ensino Médio - Integral</option>
-                </optgroup>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="bookingActivity">Atividade que será realizada</label>
-              <input
-                type="text"
-                id="bookingActivity"
-                placeholder="Ex.: Aula de informática"
-                required
-                maxlength="150"
-              >
-            </div>
-
-            <button type="submit" class="primary">
-              + Confirmar agendamento
-            </button>
-
-            <div id="formMessage" class="message"></div>
-
-          </form>
-        </div>
-
-        <div class="panel">
-          <h2>Reservas realizadas</h2>
-          <p class="panel-desc">Consulte os horários reservados pelos professores.</p>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Início</th>
-                  <th>Fim</th>
-                  <th>Professor</th>
-                  <th>Turma</th>
-                  <th>Atividade</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-
-              <tbody id="bookingList">
-                <tr>
-                  <td colspan="7" class="empty">Carregando agendamentos...</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="field">
+            <label>Data da aula</label>
+            <input type="date" id="bookingDate" required>
           </div>
-        </div>
 
-      </div>
-    </section>
+          <div class="field">
+            <label>Horário de início</label>
+            <select id="bookingStart" required>
+              <option value="">Selecione o horário</option>
+              <option value="07:00">07:00</option>
+              <option value="07:50">07:50</option>
+              <option value="08:40">08:40</option>
+              <option value="10:35">10:35</option>
+              <option value="11:25">11:25</option>
+              <option value="12:25">12:25</option>
+              <option value="13:20">13:20</option>
+              <option value="14:10">14:10</option>
+              <option value="15:15">15:15</option>
+              <option value="16:05">16:05</option>
+            </select>
+          </div>
 
-    <!-- CALENDÁRIO -->
-    <section class="page" id="calendario">
-      <div class="panel">
-        <h2>Calendário de reservas</h2>
-        <p class="panel-desc">Visualize os próximos agendamentos em ordem de data.</p>
+          <div class="field">
+            <label>Nome do professor</label>
+            <input type="text" id="teacherName" required maxlength="100"
+              placeholder="Digite seu nome">
+          </div>
 
-        <div id="calendarList"></div>
-      </div>
-    </section>
+          
+<div class="field">
+  <label for="bookingClass">Turma</label>
+  <select id="bookingClass" required>
+    <option value="">Selecione a turma</option>
 
-    <!-- PROFESSORES -->
-    <section class="page" id="professores">
-      <div class="panel">
-        <h2>Professores</h2>
-        <p class="panel-desc">Professores que possuem reservas registradas.</p>
+    <optgroup label="Ensino Fundamental - Regular">
+      <option>6º Ano - Regular</option>
+      <option>7º Ano - Regular</option>
+      <option>8º Ano - Regular</option>
+      <option>9º Ano - Regular</option>
+    </optgroup>
 
-        <div id="teacherList"></div>
-      </div>
-    </section>
+    <optgroup label="Ensino Fundamental - Integral">
+      <option>6º Ano - Integral</option>
+      <option>7º Ano - Integral</option>
+      <option>8º Ano - Integral</option>
+      <option>9º Ano - Integral</option>
+    </optgroup>
 
-  </main>
+    <optgroup label="Ensino Médio - Regular">
+      <option>1º Ano do Ensino Médio - Regular</option>
+      <option>2º Ano do Ensino Médio - Regular</option>
+      <option>3º Ano do Ensino Médio - Regular</option>
+    </optgroup>
+
+    <optgroup label="Ensino Médio - Integral">
+      <option>1º Ano do Ensino Médio - Integral</option>
+      <option>2º Ano do Ensino Médio - Integral</option>
+      <option>3º Ano do Ensino Médio - Integral</option>
+    </optgroup>
+  </select>
 </div>
 
-<script>
-const API = "/api";
+          </div>
 
+          <div class="field full">
+            <label>Atividade</label>
+            <input type="text" id="bookingActivity" required maxlength="150"
+              placeholder="Ex.: Aula de informática">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">+ Salvar agendamento</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Agendamentos cadastrados</h2>
+      <p class="panel-description">
+        Consulte as reservas e veja quem criou cada agendamento.
+      </p>
+
+      <div class="filter-row">
+        <div class="field">
+          <label>Filtrar por data</label>
+          <input type="date" id="filterDate">
+        </div>
+        <button class="primary-btn" id="clearFilter" type="button">Limpar filtro</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Início</th>
+              <th>Professor</th>
+              <th>Turma</th>
+              <th>Atividade</th>
+              <th>Criado por</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-calendar">
+    <div class="panel">
+      <h2>Calendário de agendamentos</h2>
+      <p class="panel-description">
+        Escolha uma data para consultar as reservas.
+      </p>
+
+      <div class="filter-row">
+        <div class="field">
+          <label>Escolha a data</label>
+          <input type="date" id="calendarDate">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Início</th>
+              <th>Professor</th>
+              <th>Turma</th>
+              <th>Atividade</th>
+              <th>Criado por</th>
+            </tr>
+          </thead>
+          <tbody id="calendarTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-teachers">
+    <div class="panel">
+      <h2>Professores cadastrados</h2>
+      <p class="panel-description">
+        Professores que já realizaram agendamentos.
+      </p>
+
+      <div class="teacher-grid" id="teacherGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
 let bookings = [];
-let slots = [];
 
 const $ = id => document.getElementById(id);
 
-function showPage(page, button) {
-  document.querySelectorAll(".page").forEach(item => {
-    item.classList.remove("active");
-  });
+function localDateString() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
-  document.querySelectorAll(".nav-btn").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  $(page).classList.add("active");
-  button.classList.add("active");
-
-  const titles = {
-    agendamentos: "Agendamentos",
-    calendario: "Calendário",
-    professores: "Professores"
-  };
-
-  $("pageTitle").textContent = titles[page];
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
 function formatDate(date) {
-  if (!date) return "-";
-
+  if (!date) return "";
   const [year, month, day] = date.split("-");
   return `${day}/${month}/${year}`;
 }
 
-function showMessage(message, type) {
-  const element = $("formMessage");
-  element.textContent = message;
-  element.className = "message " + type;
-}
-
-async function loadSlots() {
-  const response = await fetch(`${API}/slots`);
-  slots = await response.json();
-
-  $("bookingTime").innerHTML =
-    '<option value="">Selecione o horário</option>';
-
-  slots.forEach(slot => {
-    const option = document.createElement("option");
-    option.value = slot.start;
-    option.textContent = `${slot.start} até ${slot.end}`;
-    $("bookingTime").appendChild(option);
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json"
+    },
+    ...options
   });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Ocorreu um erro.");
+  }
+
+  return data;
 }
 
+function showMessage(id, message, type = "error") {
+  const element = $(id);
+  element.textContent = message;
+  element.className = `message ${type}`;
+
+  setTimeout(() => {
+    element.className = "message";
+    element.textContent = "";
+  }, 4500);
+}
+
+// Navegação
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
+
+    document.querySelectorAll(".nav button").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    document.querySelectorAll(".page").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    $(`page-${page}`).classList.add("active");
+
+    const titles = {
+      bookings: "Agendamentos",
+      calendar: "Calendário",
+      teachers: "Professores"
+    };
+
+    $("pageTitle").textContent = titles[page];
+  });
+});
+
+// Novo agendamento
+$("bookingForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  try {
+    await api("/api/bookings", {
+      method: "POST",
+      body: JSON.stringify({
+        date: $("bookingDate").value,
+        start_time: $("bookingStart").value,
+        teacher_name: $("teacherName").value.trim(),
+        class_name: $("bookingClass").value.trim(),
+        activity: $("bookingActivity").value.trim()
+      })
+    });
+
+    $("bookingForm").reset();
+    $("bookingDate").value = localDateString();
+
+    showMessage(
+      "bookingMessage",
+      "Agendamento salvo com sucesso!",
+      "success"
+    );
+
+    await loadBookings();
+  } catch (error) {
+    showMessage("bookingMessage", error.message);
+  }
+});
+
+// Carregar agendamentos
 async function loadBookings() {
   try {
-    const response = await fetch(`${API}/bookings`);
-
-    if (!response.ok) {
-      throw new Error("Não foi possível carregar as reservas.");
-    }
-
-    bookings = await response.json();
-
+    bookings = await api("/api/bookings");
     renderBookings();
-    renderStats();
     renderCalendar();
     renderTeachers();
-
   } catch (error) {
-    $("bookingList").innerHTML = `
-      <tr>
-        <td colspan="7" class="empty">
-          Erro ao carregar os agendamentos.
-        </td>
-      </tr>
-    `;
+    showMessage("bookingMessage", error.message);
   }
 }
 
 function renderBookings() {
-  const list = $("bookingList");
+  const filter = $("filterDate").value;
 
-  if (bookings.length === 0) {
-    list.innerHTML = `
+  const filtered = bookings.filter(item => {
+    return !filter || item.date === filter;
+  });
+
+  const tbody = $("bookingTable");
+
+  if (!filtered.length) {
+    tbody.innerHTML = `
       <tr>
         <td colspan="7" class="empty">
-          Nenhum agendamento realizado ainda.
+          Nenhum agendamento encontrado.
         </td>
       </tr>
     `;
     return;
   }
 
-  list.innerHTML = bookings.map(item => `
+  tbody.innerHTML = filtered.map(item => `
     <tr>
       <td>${formatDate(item.date)}</td>
-      <td><span class="tag">${item.start_time}</span></td>
-      <td>${item.end_time}</td>
+      <td class="time">${escapeHTML(item.start_time)}</td>
       <td>${escapeHTML(item.teacher_name)}</td>
       <td>${escapeHTML(item.class_name)}</td>
       <td>${escapeHTML(item.activity)}</td>
+      <td class="creator">${escapeHTML(item.teacher_name)}</td>
       <td>
-        <button class="delete" onclick="deleteBooking(${item.id})">
+        <button class="delete-btn" data-delete="${item.id}">
           Excluir
         </button>
       </td>
@@ -668,144 +749,102 @@ function renderBookings() {
   `).join("");
 }
 
-function renderStats() {
-  const teachers = new Set(bookings.map(item => item.teacher_name));
-  const classes = new Set(bookings.map(item => item.class_name));
+// Excluir agendamento
+$("bookingTable").addEventListener("click", async event => {
+  const button = event.target.closest("[data-delete]");
+  if (!button) return;
 
-  $("totalBookings").textContent = bookings.length;
-  $("totalTeachers").textContent = teachers.size;
-  $("totalClasses").textContent = classes.size;
-}
-
-function renderCalendar() {
-  const container = $("calendarList");
-
-  if (bookings.length === 0) {
-    container.innerHTML = '<p class="empty">Nenhuma reserva encontrada.</p>';
-    return;
-  }
-
-  container.innerHTML = bookings.map(item => `
-    <div class="teacher-card">
-      <strong>${formatDate(item.date)} — ${item.start_time} às ${item.end_time}</strong>
-      <p>Professor: ${escapeHTML(item.teacher_name)}</p>
-      <p>Turma: ${escapeHTML(item.class_name)}</p>
-      <p>Atividade: ${escapeHTML(item.activity)}</p>
-    </div>
-  `).join("");
-}
-
-function renderTeachers() {
-  const container = $("teacherList");
-
-  const teachers = {};
-
-  bookings.forEach(item => {
-    if (!teachers[item.teacher_name]) {
-      teachers[item.teacher_name] = 0;
-    }
-
-    teachers[item.teacher_name]++;
-  });
-
-  const names = Object.keys(teachers);
-
-  if (names.length === 0) {
-    container.innerHTML = '<p class="empty">Nenhum professor encontrado.</p>';
-    return;
-  }
-
-  container.innerHTML = names.map(name => `
-    <div class="teacher-card">
-      <strong>${escapeHTML(name)}</strong>
-      <p>${teachers[name]} agendamento(s) registrado(s)</p>
-    </div>
-  `).join("");
-}
-
-async function deleteBooking(id) {
-  const confirmed = confirm(
-    "Tem certeza de que deseja excluir este agendamento?"
-  );
-
-  if (!confirmed) return;
+  if (!confirm("Deseja realmente excluir este agendamento?")) return;
 
   try {
-    const response = await fetch(`${API}/bookings/${id}`, {
+    await api(`/api/bookings/${button.dataset.delete}`, {
       method: "DELETE"
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      alert(data.error || "Não foi possível excluir.");
-      return;
-    }
-
     await loadBookings();
-
   } catch (error) {
-    alert("Erro ao conectar com o servidor.");
-  }
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-$("bookingForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const data = {
-    date: $("bookingDate").value,
-    start_time: $("bookingTime").value,
-    teacher_name: $("teacherName").value.trim(),
-    class_name: $("bookingClass").value,
-    activity: $("bookingActivity").value.trim()
-  };
-
-  try {
-    const response = await fetch(`${API}/bookings`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      showMessage(result.error || "Não foi possível realizar a reserva.", "error");
-      return;
-    }
-
-    showMessage("Agendamento realizado com sucesso!", "success");
-
-    $("bookingForm").reset();
-    await loadBookings();
-
-  } catch (error) {
-    showMessage("Erro ao conectar com o servidor.", "error");
+    alert(error.message);
   }
 });
 
-async function init() {
-  $("bookingDate").min = new Date().toLocaleDateString("en-CA");
+// Filtro de data
+$("filterDate").addEventListener("change", renderBookings);
 
-  await loadSlots();
-  await loadBookings();
+$("clearFilter").addEventListener("click", () => {
+  $("filterDate").value = "";
+  renderBookings();
+});
 
-  setInterval(loadBookings, 15000);
+// Calendário
+$("calendarDate").addEventListener("change", renderCalendar);
+
+function renderCalendar() {
+  const selectedDate = $("calendarDate").value;
+
+  const filtered = bookings.filter(item => {
+    return item.date === selectedDate;
+  });
+
+  const tbody = $("calendarTable");
+
+  if (!filtered.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty">
+          Nenhum horário reservado para esta data.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => `
+    <tr>
+      <td class="time">${escapeHTML(item.start_time)}</td>
+      <td>${escapeHTML(item.teacher_name)}</td>
+      <td>${escapeHTML(item.class_name)}</td>
+      <td>${escapeHTML(item.activity)}</td>
+      <td class="creator">${escapeHTML(item.teacher_name)}</td>
+    </tr>
+  `).join("");
 }
 
-init();
+// Professores identificados pelos agendamentos
+function renderTeachers() {
+  const unique = [...new Map(
+    bookings.map(item => [
+      item.teacher_name.toLowerCase(),
+      item.teacher_name
+    ])
+  ).values()].sort((a, b) => a.localeCompare(b));
+
+  $("teacherGrid").innerHTML = unique.length
+    ? unique.map(name => {
+        const initials = name.split(" ")
+          .slice(0, 2)
+          .map(part => part[0])
+          .join("")
+          .toUpperCase();
+
+        return `
+          <div class="teacher-card">
+            <div class="teacher-avatar">${escapeHTML(initials)}</div>
+            <strong>${escapeHTML(name)}</strong>
+            <small>Professor com agendamento</small>
+          </div>
+        `;
+      }).join("")
+    : `<p class="empty">Nenhum professor cadastrado.</p>`;
+}
+
+// Inicialização
+$("bookingDate").value = localDateString();
+$("calendarDate").value = localDateString();
+
+loadBookings();
+
+// Atualiza a lista periodicamente para mostrar reservas de outros computadores
+setInterval(loadBookings, 15000);
 </script>
 
 </body>
